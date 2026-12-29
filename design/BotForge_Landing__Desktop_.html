@@ -1,0 +1,846 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BotForge — Telegram FAQ Bots for Local Businesses</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bbcbea1428173429===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8266B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E63E85',
+        'on-primary-container': '#131341',
+        'secondary': '#0078BF',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6EEFF',
+        'on-secondary-container': '#1C1C5E',
+        'tertiary': '#00A95C',
+        'on-tertiary': '#2C2C2C',
+        'tertiary-container': '#D3F7E4',
+        'on-tertiary-container': '#1C1C5E',
+        'success': '#008749',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F7E4',
+        'on-success-container': '#1C1C5E',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE800',
+        'on-warning-container': '#1C1C5E',
+        'error': '#C8266B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCE4EE',
+        'on-error-container': '#1C1C5E',
+        'background': '#FDFBF6',
+        'on-background': '#1C1C5E',
+        'surface': '#FDFBF6',
+        'surface-dim': '#EBE7DD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2EA',
+        'surface-container': '#EFECE2',
+        'surface-container-high': '#E7E3D7',
+        'surface-container-highest': '#DFDBD0',
+        'on-surface': '#1C1C5E',
+        'surface-variant': '#FFE800',
+        'on-surface-variant': '#1C1C5E',
+        'outline': '#1C1C5E',
+        'outline-variant': '#1C1C5E',
+        'inverse-surface': '#1C1C5E',
+        'inverse-on-surface': '#FDFBF6',
+        'inverse-primary': '#FFE800',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Work Sans"', 'sans-serif'],
+        'headline': ['"Work Sans"', 'sans-serif'],
+        'title': ['"Work Sans"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '180ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .riso-paper {
+      background-image: radial-gradient(rgba(28, 28, 94, 0.085) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    @media (pointer: fine) {
+      .riso-cursor-active, .riso-cursor-active a, .riso-cursor-active button { cursor: none; }
+    }
+    @keyframes riso-ripple {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+    }
+    .riso-ripple {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 2px solid #E63E85;
+      box-shadow: 3px 2px 0 #0078BF;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 9998;
+      animation: riso-ripple 420ms ease-out forwards;
+    }
+    @keyframes riso-enter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes riso-roller {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+    .riso-reveal { animation: riso-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .riso-btn { transition: transform 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out; }
+    .riso-btn:hover { transform: translate(-1px, -1px); }
+    .riso-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #0078BF !important; }
+    .riso-card { transition: transform 180ms ease-out, box-shadow 180ms ease-out; }
+    .riso-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px #0078BF; }
+    .riso-social { transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease-out, background-color 160ms ease-out, border-color 160ms ease-out; }
+    .riso-social:hover { transform: translate(-2px, -2px) scale(1.06); }
+    .riso-social:active { transform: translate(1px, 1px) scale(0.96); }
+    input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+      transition: transform 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+    input:not([type="checkbox"]):not([type="radio"]):hover, textarea:hover, select:hover {
+      border-color: #0078BF;
+      box-shadow: 3px 3px 0px #0078BF;
+      transform: translate(-1px, -1px);
+    }
+    input:not([type="checkbox"]):not([type="radio"]):focus, textarea:focus, select:focus {
+      border-color: #C8266B;
+      box-shadow: 3px 3px 0px #E63E85;
+      transform: translate(-1px, -1px);
+    }
+    #riso-loader { transition: opacity 280ms ease-out, visibility 280ms ease-out; }
+    #riso-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+    #riso-loader .riso-bar { animation: riso-roller 850ms ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .riso-reveal, #riso-loader .riso-bar, .riso-ripple { animation: none !important; }
+      .riso-btn, .riso-card, .riso-social, #riso-loader, input, textarea, select { transition: none !important; transform: none !important; }
+      #riso-loader { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased riso-paper riso-cursor-active">
+  <div class="min-h-[100dvh] flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 px-4 sm:px-6 pt-3 pb-2 bg-surface/85 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto rounded-2xl border-2 border-outline-variant bg-surface-container-lowest px-4 sm:px-6 py-2.5 shadow-[4px_4px_0px_#0078BF] flex flex-wrap items-center justify-between gap-4">
+        <a href="#" class="group flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="w-9 h-9 shrink-0 transition-transform duration-150 group-hover:scale-105 group-hover:-rotate-6" aria-hidden="true">
+            <rect x="9" y="9" width="106" height="106" rx="24" fill="#0078BF" opacity="0.35"></rect>
+            <rect x="6" y="6" width="108" height="108" rx="26" fill="#1C1C5E" stroke="#1C1C5E" stroke-width="3"></rect>
+            <line x1="60" y1="24" x2="60" y2="36" stroke="#FDFBF6" stroke-width="5" stroke-linecap="round"></line>
+            <circle cx="60" cy="22" r="5" fill="#E63E85"></circle>
+            <rect x="19" y="51" width="9" height="22" rx="4.5" fill="#0078BF"></rect>
+            <rect x="92" y="51" width="9" height="22" rx="4.5" fill="#0078BF"></rect>
+            <path d="M44 36 H76 C85.94 36 94 44.06 94 54 V70 C94 79.94 85.94 88 76 88 H52 L39 97 C37 98.4 34.5 97 34.5 94.5 V85.2 C29.4 81.9 26 76.3 26 70 V54 C26 44.06 34.06 36 44 36 Z" fill="#FDFBF6"></path>
+            <rect x="35" y="49" width="50" height="24" rx="12" fill="#1C1C5E"></rect>
+            <rect x="44.5" y="55" width="8.5" height="12" rx="4.25" fill="#FFE800"></rect>
+            <rect x="67" y="55" width="8.5" height="12" rx="4.25" fill="#FFE800"></rect>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface transition-colors duration-150 group-hover:text-primary">BotForge</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-3">
+          <a href="#live-preview" class="px-3 py-1.5 rounded border-2 border-transparent text-body-md font-medium text-on-surface-variant transition-all duration-150 hover:border-outline-variant hover:bg-surface-variant hover:text-on-surface hover:shadow-[2px_2px_0px_#E63E85]">Live preview</a>
+          <a href="#features" class="px-3 py-1.5 rounded border-2 border-transparent text-body-md font-medium text-on-surface-variant transition-all duration-150 hover:border-outline-variant hover:bg-surface-variant hover:text-on-surface hover:shadow-[2px_2px_0px_#0078BF]">Features</a>
+          <a href="#architecture" class="px-3 py-1.5 rounded border-2 border-transparent text-body-md font-medium text-on-surface-variant transition-all duration-150 hover:border-outline-variant hover:bg-surface-variant hover:text-on-surface hover:shadow-[2px_2px_0px_#00A95C]">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="#signin" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center shrink-0 rounded border-2 border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-on-surface font-body text-label-lg transition-colors duration-state-change hover:bg-secondary-container active:-translate-y-px">
+            <span data-design-text-token="label-lg">Sign in</span>
+          </a>
+          <a href="#onboarding" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center shrink-0 gap-2 rounded border-2 border-outline-variant bg-primary px-4 py-2 text-on-primary font-body text-label-lg shadow-[3px_3px_0px_#0078BF] transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container active:-translate-y-px">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">rocket_launch</span>
+            <span data-design-text-token="label-lg">Create Bot</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section with Blended Dotted Waves -->
+      <section id="hero" class="relative overflow-hidden">
+        <canvas id="dotted-waves-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none mix-blend-multiply opacity-70" style="-webkit-mask-image: radial-gradient(ellipse 82% 88% at 74% 48%, rgba(0,0,0,0.95) 22%, rgba(0,0,0,0.3) 66%, transparent 100%); mask-image: radial-gradient(ellipse 82% 88% at 74% 48%, rgba(0,0,0,0.95) 22%, rgba(0,0,0,0.3) 66%, transparent 100%);"></canvas>
+        <div class="max-w-7xl mx-auto px-6 py-14 lg:py-20 relative z-10">
+          <div class="max-w-3xl flex flex-col gap-6 relative">
+          <div class="inline-flex items-center gap-2 self-start rounded border-2 border-outline-variant bg-surface-variant px-3 py-1 text-on-surface shadow-[2px_2px_0px_#E63E85] mix-blend-multiply">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">print</span>
+            <span data-design-text-token="label-md" class="text-label-md">Telegram Managed Bots · Zero AI Token Cost</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">
+            Build a custom Telegram FAQ bot for your business in minutes.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Add your business hours, services, and pricing manually—or fetch them from Google Maps—then refine 12 FAQs and launch your own <span class="font-mono text-mono-md text-secondary">@username</span> bot.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#onboarding" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded border-2 border-outline-variant bg-primary px-6 py-3 text-on-primary font-body text-label-lg shadow-[3px_3px_0px_#0078BF] transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container active:-translate-y-px">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+              <span data-design-text-token="label-lg">Create Telegram Bot</span>
+            </a>
+            <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded border-2 border-outline-variant bg-surface-container-lowest px-5 py-3 text-on-surface font-body text-label-lg transition-colors duration-state-change hover:bg-secondary-container">
+              <span data-design-text-token="label-lg">See 3-step setup</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t-2 border-outline-variant max-w-lg">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">3 min</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Setup to live webhook</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">12 FAQs</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Industry-tuned baseline</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">$0 / reply</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Cosine vector matching</span>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- Asymmetric Sketch-Note Workflow Section (No 3-equal-columns) -->
+      <section id="how-it-works" class="border-t-2 border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-6 py-14 flex flex-col gap-8">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Three steps from business details to a live bot
+            </h2>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+              No BotFather copy-pasting or manual webhook scripts. Telegram Managed Bots handles token creation securely in one tap.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-5 h-full rounded border-2 border-outline-variant bg-surface-container-lowest p-6 shadow-[3px_3px_0px_#333333] flex flex-col gap-3">
+              <div class="w-10 h-10 rounded border border-outline-variant bg-surface-variant text-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit_note</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Add your business details</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                Enter your hours, phone, services, and pricing manually—or optionally fetch them from Google Maps in one search.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-7 h-full rounded border-2 border-outline-variant bg-surface-container-lowest p-6 shadow-[3px_3px_0px_#333333] flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="w-10 h-10 rounded border border-outline-variant bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">quiz</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Refine 12 generated FAQs</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  Review 12 industry-specific Q&amp;A pairs, edit answers inline, reorder priority buttons, or regenerate anytime.
+                </p>
+              </div>
+              <div class="flex items-center gap-2 text-secondary text-label-md">
+                <svg viewBox="0 0 80 20" class="w-16 h-4 shrink-0" fill="none" aria-hidden="true">
+                  <path d="M2 10 Q 35 2, 72 10 M64 4 L74 10 L65 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span>Top 6 become instant Telegram quick-reply buttons</span>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-8 h-full rounded border-2 border-outline-variant bg-surface-container-lowest p-6 shadow-[3px_3px_0px_#333333] flex flex-col gap-3">
+              <div class="w-10 h-10 rounded border border-outline-variant bg-primary-container text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">rocket_launch</span>
+              </div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Claim @username in Telegram</h3>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                Tap the <span class="font-mono text-mono-md text-secondary">t.me/newbot</span> deep-link. BotForge encrypts your token with AES-256-GCM and registers your live webhook automatically.
+              </p>
+            </article>
+
+            <aside class="md:col-span-4 rounded border-2 border-outline-variant bg-surface-variant p-6 shadow-[3px_3px_0px_#333333] flex flex-col justify-center gap-2 rotate-1">
+              <span data-design-text-token="label-md" class="text-label-md text-primary">Sketch Note</span>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface">
+                Zero LLM cost per customer message—cosine similarity matches questions in-memory in &lt;5ms.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Preview Section -->
+      <section id="live-preview" class="border-t-2 border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-6 py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="inline-flex items-center gap-2 self-start rounded border-2 border-outline-variant bg-secondary-container px-3 py-1 text-on-secondary-container shadow-[2px_2px_0px_#0078BF]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="text-label-md">Interactive Bot Demo</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              See how your Telegram bot replies in real time
+            </h2>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+              Customers tap quick-reply buttons or type natural questions. Cosine similarity matches the closest FAQ in-memory in under 5ms—no LLM latency or per-message token bills.
+            </p>
+            <div class="rounded border-2 border-outline-variant bg-surface-container-lowest p-4 shadow-[3px_3px_0px_#E63E85] flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="text-label-md text-primary">Try asking in the preview</span>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">
+                Tap a quick button on the right, or type <span class="font-mono text-secondary">booking</span>, <span class="font-mono text-secondary">hours</span>, or <span class="font-mono text-secondary">pricing</span>.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded border-2 border-outline-variant bg-surface-container-lowest shadow-[6px_6px_0px_#0078BF] overflow-hidden max-w-lg mx-auto lg:ml-auto">
+              <!-- Telegram Chat Header -->
+              <div class="bg-on-surface px-4 py-3 text-inverse-on-surface flex items-center justify-between border-b-2 border-outline-variant">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-surface-variant border-2 border-outline-variant flex items-center justify-center font-headline text-label-lg text-on-surface">
+                    BF
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-inverse-on-surface">BotForge Demo Studio</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-body-sm text-surface-variant">@BotForgeDemoBot · bot</span>
+                  </div>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center shrink-0 gap-1.5 rounded-full bg-success-container border border-outline-variant px-2.5 py-0.5 text-on-success-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="text-label-sm">Live preview</span>
+                </span>
+              </div>
+
+              <!-- Chat Messages -->
+              <div id="preview-chat" class="bg-surface-container-low p-4 flex flex-col gap-3 min-h-[290px] max-h-[340px] overflow-y-auto">
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 max-w-[92%] flex flex-col gap-2">
+                  <p data-design-text-token="title-md" class="text-title-md text-on-surface">BotForge Demo Studio</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">
+                    Open Mon–Sat · 9:00 AM – 8:00 PM · Instant FAQ replies
+                  </p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface">
+                    Tap a quick question below or ask anything in chat:
+                  </p>
+                  <div class="grid grid-cols-2 gap-1.5 pt-1">
+                    <button type="button" onclick="sendPreviewFaq(&#39;Opening hours?&#39;, &#39;We are open Monday to Saturday from 9:00 AM to 8:00 PM.&#39;)" class="riso-btn rounded-sm bg-surface-variant px-2.5 py-1.5 text-left text-label-sm text-on-surface hover:bg-surface-container-high">
+                      Opening hours?
+                    </button>
+                    <button type="button" onclick="sendPreviewFaq(&#39;Pricing &amp; plans?&#39;, &#39;BotForge is 100% free with zero per-message AI token fees.&#39;)" class="riso-btn rounded-sm bg-surface-variant px-2.5 py-1.5 text-left text-label-sm text-on-surface hover:bg-surface-container-high">
+                      Pricing &amp; plans?
+                    </button>
+                    <button type="button" onclick="sendPreviewFaq(&#39;How to book?&#39;, &#39;Message us your preferred date and time right here—we confirm within 10 minutes.&#39;)" class="riso-btn rounded-sm bg-surface-variant px-2.5 py-1.5 text-left text-label-sm text-on-surface hover:bg-surface-container-high">
+                      How to book?
+                    </button>
+                    <button type="button" onclick="sendPreviewFaq(&#39;Is my data safe?&#39;, &#39;All bot tokens are encrypted with AES-256-GCM and isolated per workspace.&#39;)" class="riso-btn rounded-sm bg-surface-variant px-2.5 py-1.5 text-left text-label-sm text-on-surface hover:bg-surface-container-high">
+                      Is my data safe?
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Input Bar -->
+              <form onsubmit="handlePreviewSubmit(event)" class="border-t border-outline-variant bg-surface-container-lowest p-3 flex items-center gap-2">
+                <input id="preview-input" type="text" placeholder="Ask @BotForgeDemoBot (e.g. hours, pricing, booking)..." class="flex-1 rounded-md border border-outline-variant bg-surface px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <button type="submit" aria-label="Send message to preview bot" class="riso-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary hover:bg-primary-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section (Free, Open Source, Secure + Centered Create Bot CTA) -->
+      <section id="features" class="border-t-2 border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-6 py-14 lg:py-16 flex flex-col gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 self-start rounded border-2 border-outline-variant bg-surface-variant px-3 py-1 text-on-surface shadow-[2px_2px_0px_#00A95C]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-md" class="text-label-md">Built for Local Businesses</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Free, open source, and secure by default
+            </h2>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+              Everything you need to run a fast, reliable Telegram FAQ bot without vendor lock-in or surprise API bills.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            <!-- Free -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-7 rounded border-2 border-outline-variant bg-surface-container-lowest p-6 shadow-[3px_3px_0px_#333333] flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="w-10 h-10 rounded border border-outline-variant bg-surface-variant text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">savings</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">100% Free · Zero Token Cost</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  Customer messages are matched against your curated FAQs using lightweight in-memory cosine similarity—no per-reply LLM charges, ever.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-primary">$0.00 / message · Unlimited replies</span>
+            </article>
+
+            <!-- Open Source -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-5 rounded border-2 border-outline-variant bg-surface-container-lowest p-6 shadow-[3px_3px_0px_#333333] flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="w-10 h-10 rounded border border-outline-variant bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">code_blocks</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Open Source Stack</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                  Inspect the code, customize matching thresholds, or self-host on your own Next.js 14 + Supabase instance anytime.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-on-tertiary-container">MIT Licensed · Full Transparency</span>
+            </article>
+
+            <!-- Secure -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-12 rounded border-2 border-outline-variant bg-surface-container-lowest p-6 shadow-[3px_3px_0px_#333333] flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="flex items-start gap-4 max-w-2xl">
+                <div class="w-10 h-10 shrink-0 rounded border border-outline-variant bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">encrypted</span>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Secure by Design · AES-256-GCM</h3>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                    Every Telegram bot token is encrypted at rest using AES-256-GCM with strict multi-tenant Row-Level Security so only your workspace can manage your bot.
+                  </p>
+                </div>
+              </div>
+              <span class="self-start md:self-center shrink-0 rounded-full border-2 border-outline-variant bg-success-container px-3 py-1 font-mono text-label-sm text-on-success-container">
+                TLS + AES-256-GCM
+              </span>
+            </article>
+          </div>
+
+          <!-- Center-Aligned Create Bot CTA -->
+          <div class="flex justify-center pt-2">
+            <a href="#onboarding" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded border-2 border-outline-variant bg-primary px-8 py-3.5 text-on-primary font-body text-label-lg shadow-[4px_4px_0px_#0078BF] transition-colors duration-state-change hover:bg-primary-container hover:text-on-primary-container active:-translate-y-px">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rocket_launch</span>
+              <span data-design-text-token="label-lg">Create Bot</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="architecture" class="border-t-2 border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-6 pt-10 pb-8 flex flex-col gap-5">
+        <div class="rounded-3xl border-2 border-outline-variant bg-surface-container-lowest shadow-[4px_4px_0px_#0078BF] overflow-hidden">
+          <div class="px-8 md:px-12 pt-10 md:pt-12 pb-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <!-- Brand + Follow Us -->
+              <div class="md:col-span-5 flex flex-col gap-4">
+                <a href="#" class="group inline-flex items-center gap-2.5 self-start transition-transform duration-150 hover:-translate-y-0.5">
+                  <span class="font-headline text-headline-sm text-on-surface transition-colors duration-150 group-hover:text-primary">BotForge</span>
+                  <span class="rounded-full bg-surface-variant border border-outline-variant px-2 py-0.5 text-label-sm text-on-surface transition-transform duration-150 group-hover:rotate-[-2deg] group-hover:shadow-[2px_2px_0px_#0078BF]">Telegram FAQ SaaS</span>
+                </a>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant max-w-sm">
+                  Launch a custom Telegram FAQ bot for your local business in minutes—zero AI token cost per customer reply, AES-256-GCM encrypted tokens.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-surface">Follow us on</span>
+                  <div class="flex items-center gap-2.5">
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Follow Sai Nischal on LinkedIn" class="group riso-social inline-flex items-center justify-center w-9 h-9 rounded border-2 border-outline-variant bg-surface-container-lowest text-on-surface shadow-[2px_2px_0px_#0078BF] hover:bg-secondary-container hover:border-secondary hover:text-secondary hover:shadow-[4px_4px_0px_#0078BF]">
+                      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current transition-transform duration-150 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
+                      </svg>
+                    </a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Follow Sai Nischal on Instagram" class="group riso-social inline-flex items-center justify-center w-9 h-9 rounded border-2 border-outline-variant bg-surface-container-lowest text-on-surface shadow-[2px_2px_0px_#E63E85] hover:bg-error-container hover:border-primary hover:text-primary hover:shadow-[4px_4px_0px_#E63E85]">
+                      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current transition-transform duration-150 group-hover:scale-110 group-hover:rotate-6" aria-hidden="true">
+                        <path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"></path>
+                      </svg>
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="Follow Sai Nischal on GitHub" class="group riso-social inline-flex items-center justify-center w-9 h-9 rounded border-2 border-outline-variant bg-surface-container-lowest text-on-surface shadow-[2px_2px_0px_#00A95C] hover:bg-tertiary-container hover:border-tertiary hover:text-tertiary hover:shadow-[4px_4px_0px_#00A95C]">
+                      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current transition-transform duration-150 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true">
+                        <path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Column -->
+              <div class="md:col-span-2 flex flex-col gap-3">
+                <h3 data-design-text-token="label-md" class="text-label-md text-on-surface uppercase tracking-wider">Product</h3>
+                <ul class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+                  <li><a href="#how-it-works" class="hover:text-primary transition-colors">How it works</a></li>
+                  <li><a href="#live-preview" class="hover:text-primary transition-colors">Live preview</a></li>
+                  <li><a href="#onboarding" class="hover:text-primary transition-colors">Launch a bot</a></li>
+                  <li><a href="#signin" class="hover:text-primary transition-colors">Sign in</a></li>
+                </ul>
+              </div>
+
+              <!-- Support Column -->
+              <div class="md:col-span-3 flex flex-col gap-3">
+                <h3 data-design-text-token="label-md" class="text-label-md text-on-surface uppercase tracking-wider">Support</h3>
+                <ul class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+                  <li><a href="#help" class="hover:text-primary transition-colors">Help Center</a></li>
+                  <li><a href="#contact" class="hover:text-primary transition-colors">Contact Us</a></li>
+                  <li><a href="#guide" class="hover:text-primary transition-colors">Telegram Setup Guide</a></li>
+                  <li>
+                    <a href="#status" class="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+                      <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                      <span>System Status</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Legal Column -->
+              <div class="md:col-span-2 flex flex-col gap-3">
+                <h3 data-design-text-token="label-md" class="text-label-md text-on-surface uppercase tracking-wider">Legal</h3>
+                <ul class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+                  <li><a href="#privacy" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                  <li><a href="#terms" class="hover:text-primary transition-colors">Terms of Service</a></li>
+                  <li><a href="#security" class="hover:text-primary transition-colors">Security &amp; AES-256</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Oversized Bottom-Cropped Wordmark with Risograph Blending -->
+          <div class="relative w-full overflow-hidden pt-4 px-6 select-none pointer-events-none" aria-label="SAI NISCHAL" style="-webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.12) 96%); mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.12) 96%);">
+            <p aria-hidden="true" class="font-[&#39;Anton&#39;,sans-serif] uppercase text-[#0078BF]/55 mix-blend-multiply text-[clamp(3rem,9.2vw,7.5rem)] leading-[0.82] tracking-[0.03em] whitespace-nowrap text-center translate-y-[0.14em] translate-x-[4px]">
+              SAI NISCHAL
+            </p>
+            <p aria-hidden="true" class="absolute inset-x-6 top-4 font-[&#39;Anton&#39;,sans-serif] uppercase text-[#E63E85]/50 mix-blend-multiply text-[clamp(3rem,9.2vw,7.5rem)] leading-[0.82] tracking-[0.03em] whitespace-nowrap text-center translate-y-[0.14em] -translate-x-[3px]">
+              SAI NISCHAL
+            </p>
+            <p class="absolute inset-x-6 top-4 font-[&#39;Anton&#39;,sans-serif] uppercase text-on-surface/90 mix-blend-multiply text-[clamp(3rem,9.2vw,7.5rem)] leading-[0.82] tracking-[0.03em] whitespace-nowrap text-center translate-y-[0.14em]">
+              SAI NISCHAL
+            </p>
+          </div>
+        </div>
+
+        <!-- Slim Bottom Bar -->
+        <div class="px-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-body-sm text-on-surface-variant">
+          <p data-design-text-token="body-sm">© 2026 BotForge. All rights reserved.</p>
+          <p data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider">
+            AES-256-GCM Encrypted · Zero-Cost Matching
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const faqKnowledge = [
+      { keys: ['hour', 'time', 'timing', 'open', 'close'], q: 'Opening hours?', a: 'We are open Monday to Saturday from 9:00 AM to 8:00 PM.' },
+      { keys: ['price', 'pricing', 'plan', 'free', 'cost', 'token'], q: 'Pricing & plans?', a: 'BotForge is 100% free with zero per-message AI token fees.' },
+      { keys: ['book', 'booking', 'appointment', 'date', 'slot'], q: 'How to book?', a: 'Message us your preferred date and time right here—we confirm within 10 minutes.' },
+      { keys: ['safe', 'security', 'secure', 'encrypt', 'data', 'aes'], q: 'Is my data safe?', a: 'All bot tokens are encrypted with AES-256-GCM and isolated per workspace.' }
+    ];
+
+    function appendMsg(text, isUser) {
+      const chat = document.getElementById('preview-chat');
+      if (!chat) return;
+      const div = document.createElement('div');
+      div.className = isUser
+        ? 'self-end bg-primary text-on-primary rounded-lg px-3.5 py-2 max-w-[85%] text-body-sm'
+        : 'self-start bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg px-3.5 py-2.5 max-w-[88%] text-body-sm';
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function sendPreviewFaq(question, answer) {
+      appendMsg(question, true);
+      setTimeout(() => appendMsg(answer, false), 150);
+    }
+
+    function handlePreviewSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('preview-input');
+      if (!input) return;
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      appendMsg(q, true);
+      const lower = q.toLowerCase();
+      const match = faqKnowledge.find(item => item.keys.some(k => lower.includes(k)));
+      setTimeout(() => {
+        if (match) {
+          appendMsg(match.a, false);
+        } else {
+          appendMsg('I can help with opening hours, pricing, booking, or security. Tap one of the quick buttons above!', false);
+        }
+      }, 180);
+    }
+  </script>
+
+  <!-- Risograph Inking Press Loading Screen -->
+  <div id="riso-loader" role="status" aria-live="polite" aria-label="Loading BotForge" class="fixed inset-0 z-[9999] bg-surface riso-paper flex flex-col items-center justify-center gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded border-2 border-outline-variant bg-on-surface flex items-center justify-center shadow-[3px_3px_0px_#E63E85]">
+        <span class="material-symbols-outlined text-[22px] text-inverse-primary" aria-hidden="true">print</span>
+      </div>
+      <span class="font-headline text-headline-md text-on-surface">Inking BotForge…</span>
+    </div>
+    <div class="w-56 h-2.5 rounded-full border-2 border-outline-variant bg-surface-container-lowest overflow-hidden relative">
+      <div class="riso-bar absolute inset-y-0 w-24 rounded-full bg-gradient-to-r from-primary via-secondary to-tertiary"></div>
+    </div>
+  </div>
+
+  <!-- Custom Risograph Registration Crosshair Cursor -->
+  <div id="riso-cursor" aria-hidden="true" class="fixed top-0 left-0 pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-150">
+    <div id="riso-cursor-ring" class="w-7 h-7 rounded-full border-2 border-[#E63E85] shadow-[2px_2px_0px_#0078BF] mix-blend-multiply transition-transform duration-150 flex items-center justify-center">
+      <div class="w-1.5 h-1.5 rounded-full bg-[#1C1C5E]"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const loader = document.getElementById('riso-loader');
+      if (loader) {
+        setTimeout(() => loader.classList.add('is-done'), 120);
+        setTimeout(() => { loader.style.display = 'none'; }, 380);
+      }
+
+      document.querySelectorAll('[data-component-type="button"]').forEach((el) => el.classList.add('riso-btn'));
+      document.querySelectorAll('[data-component-type="card"]').forEach((el) => el.classList.add('riso-card'));
+
+      const fine = window.matchMedia('(pointer: fine)').matches;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cursor = document.getElementById('riso-cursor');
+      const ring = document.getElementById('riso-cursor-ring');
+
+      if (fine && !reduced && cursor && ring) {
+        let cx = -100, cy = -100, tx = -100, ty = -100;
+        const loop = () => {
+          cx += (tx - cx) * 0.28;
+          cy += (ty - cy) * 0.28;
+          cursor.style.left = cx + 'px';
+          cursor.style.top = cy + 'px';
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+
+        document.addEventListener('mousemove', (e) => {
+          tx = e.clientX;
+          ty = e.clientY;
+          cursor.style.opacity = '1';
+          const interactive = e.target.closest('a, button, input, select, [role="button"], [role="tab"]');
+          ring.style.transform = interactive ? 'scale(1.45) rotate(12deg)' : 'scale(1)';
+        });
+
+        document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; });
+      }
+
+      if (!reduced) {
+        document.addEventListener('click', (e) => {
+          const r = document.createElement('span');
+          r.className = 'riso-ripple';
+          r.style.left = e.clientX + 'px';
+          r.style.top = e.clientY + 'px';
+          document.body.appendChild(r);
+          setTimeout(() => r.remove(), 440);
+        });
+      }
+
+      // Dotted Waves (Ultra-fine Risograph ink dots, no glow, magnetically following cursor)
+      const waveCanvas = document.getElementById('dotted-waves-canvas');
+      if (waveCanvas) {
+        const ctx = waveCanvas.getContext('2d');
+        let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let mouseX = -9999, mouseY = -9999;
+        let smx = -9999, smy = -9999;
+        let velX = 0, velY = 0;
+        const ripples = [];
+
+        const resizeWave = () => {
+          const rect = waveCanvas.getBoundingClientRect();
+          w = rect.width;
+          h = rect.height;
+          waveCanvas.width = w * dpr;
+          waveCanvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resizeWave();
+        window.addEventListener('resize', resizeWave);
+
+        const updatePointer = (clientX, clientY) => {
+          const rect = waveCanvas.getBoundingClientRect();
+          mouseX = clientX - rect.left;
+          mouseY = clientY - rect.top;
+          if (smx < -5000) {
+            smx = mouseX;
+            smy = mouseY;
+          }
+        };
+
+        window.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+        window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+        document.addEventListener('mouseleave', () => {
+          mouseX = -9999;
+          mouseY = -9999;
+        });
+        window.addEventListener('click', (e) => {
+          const rect = waveCanvas.getBoundingClientRect();
+          const rx = e.clientX - rect.left;
+          const ry = e.clientY - rect.top;
+          if (ry >= -60 && ry <= h + 60) {
+            ripples.push({ x: rx, y: ry, radius: 0, alpha: 1 });
+          }
+        });
+
+        let phase = 0.6;
+        const drawWaves = () => {
+          ctx.clearRect(0, 0, w, h);
+          ctx.shadowBlur = 0;
+
+          if (mouseX > -5000) {
+            const nextX = smx + (mouseX - smx) * 0.24;
+            const nextY = smy + (mouseY - smy) * 0.24;
+            velX = (nextX - smx) * 0.5;
+            velY = (nextY - smy) * 0.5;
+            smx = nextX;
+            smy = nextY;
+          } else {
+            smx = -9999;
+            smy = -9999;
+            velX *= 0.85;
+            velY *= 0.85;
+          }
+
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            ripples[i].radius += 7;
+            ripples[i].alpha *= 0.955;
+            if (ripples[i].alpha < 0.03) ripples.splice(i, 1);
+          }
+
+          const gapX = 12;
+          const gapY = 12;
+          const cols = Math.ceil(w / gapX) + 2;
+          const rows = Math.ceil(h / gapY) + 2;
+          const influenceR = 220;
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const bx = c * gapX - gapX * 0.5;
+              const by = r * gapY - gapY * 0.5;
+              const waveA = Math.sin(c * 0.24 + phase) * 5.5;
+              const waveB = Math.cos(r * 0.3 - phase * 0.78) * 4.5;
+              let xOffset = 0;
+              let yOffset = waveA + waveB;
+              let extraScale = 0;
+              let cursorBoost = 0;
+
+              if (smx > -5000) {
+                const dx = smx - bx;
+                const dy = smy - by;
+                const dist = Math.hypot(dx, dy);
+                if (dist < influenceR && dist > 0.01) {
+                  const force = Math.pow(1 - dist / influenceR, 1.35);
+                  const pull = Math.min(dist * 0.52, 26) * force;
+                  xOffset += (dx / dist) * pull + velX * force * 0.85;
+                  yOffset += (dy / dist) * pull + velY * force * 0.85;
+                  extraScale += force * 0.35;
+                  cursorBoost = force;
+                }
+              }
+
+              for (let k = 0; k < ripples.length; k++) {
+                const rp = ripples[k];
+                const d = Math.hypot(bx - rp.x, by - rp.y);
+                const band = Math.abs(d - rp.radius);
+                if (band < 40) {
+                  const pulse = (1 - band / 40) * rp.alpha;
+                  yOffset -= pulse * 8;
+                  extraScale += pulse * 0.25;
+                  cursorBoost = Math.max(cursorBoost, pulse);
+                }
+              }
+
+              const norm = Math.max(0, Math.min(1, (yOffset + 10) / 20));
+              const radius = 0.4 + norm * 0.28 + extraScale;
+              const alpha = Math.min(0.95, 0.2 + norm * 0.32 + cursorBoost * 0.45);
+
+              if (cursorBoost > 0.3 || norm > 0.78) {
+                ctx.fillStyle = `rgba(230, 62, 133, ${alpha.toFixed(2)})`;
+              } else if (cursorBoost > 0.08 || norm > 0.45) {
+                ctx.fillStyle = `rgba(0, 120, 191, ${alpha.toFixed(2)})`;
+              } else {
+                ctx.fillStyle = `rgba(28, 28, 94, ${alpha.toFixed(2)})`;
+              }
+
+              ctx.beginPath();
+              ctx.arc(bx + xOffset, by + yOffset, radius, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          phase += 0.028;
+          requestAnimationFrame(drawWaves);
+        };
+        drawWaves();
+      }
+    })();
+  </script>
+
+
+</body></html>

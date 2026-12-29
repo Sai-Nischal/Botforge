@@ -1,0 +1,7 @@
+# Private runtime bindings. Copy to .dev.vars for local Wrangler tests only.
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=MY_SUPABASE_SERVICE_ROLE_KEY
+APP_URL=https://your-project.pages.dev
+TELEGRAM_MANAGER_BOT_TOKEN=
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.1-flash-lite

@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BotForge — Mobile Landing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bbcbea1428173429===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C8266B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E63E85',
+        'on-primary-container': '#131341',
+        'secondary': '#0078BF',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6EEFF',
+        'on-secondary-container': '#1C1C5E',
+        'tertiary': '#00A95C',
+        'on-tertiary': '#2C2C2C',
+        'tertiary-container': '#D3F7E4',
+        'on-tertiary-container': '#1C1C5E',
+        'success': '#008749',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F7E4',
+        'on-success-container': '#1C1C5E',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE800',
+        'on-warning-container': '#1C1C5E',
+        'error': '#C8266B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCE4EE',
+        'on-error-container': '#1C1C5E',
+        'background': '#FDFBF6',
+        'on-background': '#1C1C5E',
+        'surface': '#FDFBF6',
+        'surface-dim': '#EBE7DD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2EA',
+        'surface-container': '#EFECE2',
+        'surface-container-high': '#E7E3D7',
+        'surface-container-highest': '#DFDBD0',
+        'on-surface': '#1C1C5E',
+        'surface-variant': '#FFE800',
+        'on-surface-variant': '#1C1C5E',
+        'outline': '#1C1C5E',
+        'outline-variant': '#1C1C5E',
+        'inverse-surface': '#1C1C5E',
+        'inverse-on-surface': '#FDFBF6',
+        'inverse-primary': '#FFE800',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Work Sans"', 'sans-serif'],
+        'headline': ['"Work Sans"', 'sans-serif'],
+        'title': ['"Work Sans"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '180ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .riso-paper {
+      background-image: radial-gradient(rgba(28, 28, 94, 0.085) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased riso-paper">
+  <div class="min-h-[100dvh] flex flex-col">
+
+    <header class="border-b-2 border-outline-variant bg-surface-container-lowest px-4 h-14 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="w-8 h-8 shrink-0" aria-hidden="true">
+          <rect x="6" y="6" width="108" height="108" rx="26" fill="#1C1C5E" stroke="#1C1C5E" stroke-width="3"></rect>
+          <line x1="60" y1="24" x2="60" y2="36" stroke="#FDFBF6" stroke-width="5" stroke-linecap="round"></line>
+          <circle cx="60" cy="22" r="5" fill="#E63E85"></circle>
+          <rect x="19" y="51" width="9" height="22" rx="4.5" fill="#0078BF"></rect>
+          <rect x="92" y="51" width="9" height="22" rx="4.5" fill="#0078BF"></rect>
+          <path d="M44 36 H76 C85.94 36 94 44.06 94 54 V70 C94 79.94 85.94 88 76 88 H52 L39 97 C37 98.4 34.5 97 34.5 94.5 V85.2 C29.4 81.9 26 76.3 26 70 V54 C26 44.06 34.06 36 44 36 Z" fill="#FDFBF6"></path>
+          <rect x="35" y="49" width="50" height="24" rx="12" fill="#1C1C5E"></rect>
+          <rect x="44.5" y="55" width="8.5" height="12" rx="4.25" fill="#FFE800"></rect>
+          <rect x="67" y="55" width="8.5" height="12" rx="4.25" fill="#FFE800"></rect>
+        </svg>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">BotForge</span>
+      </a>
+      <a href="#onboarding" class="rounded border-2 border-outline-variant bg-primary px-3.5 py-1.5 text-on-primary text-label-md shadow-[2px_2px_0px_#333333]">Build bot</a>
+    </header>
+
+    <main class="flex-1 px-4 py-6 flex flex-col gap-6">
+      <section class="flex flex-col gap-4">
+        <span class="inline-flex items-center gap-1.5 self-start rounded-full bg-surface-variant px-3 py-1 text-primary text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+          <span>Telegram Managed Bots</span>
+        </span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-on-surface text-balance">
+          Build a custom Telegram FAQ bot for your business.
+        </h1>
+        <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+          Enter your business details manually or fetch them from Google Maps, edit 12 FAQs, and launch your <span class="font-mono text-primary">@username</span> bot in 3 minutes.
+        </p>
+        <div class="flex flex-col gap-2.5">
+          <a href="#onboarding" class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-on-primary text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+            <span>Create Telegram Bot</span>
+          </a>
+          <a href="#signin" class="w-full inline-flex items-center justify-center rounded-md border border-outline-variant bg-surface-container-lowest px-5 py-2.5 text-on-surface text-label-lg">
+            <span>Sign in to Dashboard</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Live Telegram Preview -->
+      <section class="rounded border-2 border-outline-variant bg-surface-container-lowest shadow-[3px_4px_0px_#333333] overflow-hidden">
+        <div class="bg-tertiary px-4 py-2.5 text-on-tertiary flex items-center justify-between border-b-2 border-outline-variant">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant flex items-center justify-center font-headline text-label-md text-on-surface">KE</div>
+            <div class="flex flex-col">
+              <span class="text-label-lg text-on-tertiary">Kora Espresso Bar</span>
+              <span class="font-mono text-label-sm text-surface-variant">@KoraEspressoBot</span>
+            </div>
+          </div>
+          <span class="rounded-full bg-success-container border border-outline-variant px-2 py-0.5 text-on-success-container text-label-sm">Live</span>
+        </div>
+        <div class="bg-surface-container-low p-3.5 flex flex-col gap-2.5">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 flex flex-col gap-2">
+            <p class="text-body-sm text-on-surface">Open daily 7:30 AM – 10:00 PM · Indiranagar. Tap a question:</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" class="rounded-sm bg-surface-variant px-2 py-1.5 text-left text-label-sm text-primary">Opening hours</button>
+              <button type="button" class="rounded-sm bg-surface-variant px-2 py-1.5 text-left text-label-sm text-primary">Oat milk &amp; vegan?</button>
+              <button type="button" class="rounded-sm bg-surface-variant px-2 py-1.5 text-left text-label-sm text-primary">Wi-Fi policy</button>
+              <button type="button" class="rounded-sm bg-surface-variant px-2 py-1.5 text-left text-label-sm text-primary">Parking</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+
+</body></html>
