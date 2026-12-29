@@ -1,6 +1,25 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-headline); }
+}
+
 @theme {
+  --font-sans: "Inter", sans-serif;
   --color-primary: #C8266B;
   --color-on-primary: #FFFFFF;
   --color-primary-container: #E63E85;
@@ -44,11 +63,11 @@
   --color-inverse-on-surface: #FDFBF6;
   --color-inverse-primary: #FFE800;
 
-  --font-display: "Work Sans", sans-serif;
-  --font-headline: "Work Sans", sans-serif;
-  --font-title: "Work Sans", sans-serif;
-  --font-body: "Work Sans", sans-serif;
-  --font-label: "Work Sans", sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --font-poster: "Anton", sans-serif;
 }
@@ -57,31 +76,31 @@
   .text-display-lg {
     font-size: clamp(2rem, 4.2vw, 3rem);
     line-height: 1.125;
-    letter-spacing: -0.75px;
+    letter-spacing: -0.037em;
     font-weight: 700;
   }
   .text-display-lg-mobile {
     font-size: 32px;
     line-height: 38px;
-    letter-spacing: -0.4px;
+    letter-spacing: -0.03em;
     font-weight: 700;
   }
   .text-headline-lg {
     font-size: clamp(1.625rem, 3vw, 2.125rem);
     line-height: 1.18;
-    letter-spacing: -0.4px;
+    letter-spacing: -0.03em;
     font-weight: 700;
   }
   .text-headline-md {
     font-size: 24px;
     line-height: 30px;
-    letter-spacing: -0.2px;
+    letter-spacing: -0.025em;
     font-weight: 700;
   }
   .text-headline-sm {
     font-size: 18px;
     line-height: 24px;
-    letter-spacing: -0.1px;
+    letter-spacing: -0.02em;
     font-weight: 700;
   }
   .text-title-md {

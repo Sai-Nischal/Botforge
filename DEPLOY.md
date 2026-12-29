@@ -1,10 +1,10 @@
-# Deploy BotForge to Cloudflare Pages
+# Deploy BotCraft to Cloudflare Pages
 
 Use one Pages project for the website and API, plus Supabase for authentication and database storage. No separate Node server, API proxy, scheduled polling job or Docker service is required.
 
 ## 1. Prepare Supabase
 
-Back up any existing database. In Supabase SQL Editor run the entire included `supabase/schema.sql` once, even when upgrading an older BotForge installation. The final query should show seven tables with row security enabled. The script adds temporary state and service-only functions, and revokes direct browser writes to the application tables. Keep the Data API enabled for the public schema.
+Back up any existing database. In Supabase SQL Editor run the entire included `supabase/schema.sql` once, even when upgrading an older BotCraft installation. The final query should show seven tables with row security enabled. The script adds temporary state and service-only functions, and revokes direct browser writes to the application tables. Keep the Data API enabled for the public schema.
 
 Existing records stay in Supabase. If you previously stored data in local files, migrate it separately before retiring the old service. Records without a Supabase user ID require an administrator to verify ownership and assign the correct account before they appear in the dashboard.
 
@@ -12,7 +12,7 @@ In Authentication → URL Configuration, set Site URL to your final HTTPS origin
 
 ## 2. Connect GitHub
 
-Extract the archive. Push the contents of BotForge to your repository, including dotfiles, `functions/`, `edge/`, `package-lock.json` and `wrangler.toml`. Keep actual credentials out of Git. Change the name in wrangler.toml to match the Pages project name if different from botforge.
+Extract the archive. Push the contents of BotCraft to your repository, including dotfiles, `functions/`, `edge/`, `package-lock.json` and `wrangler.toml`. Keep actual credentials out of Git. Change the name in wrangler.toml to match the Pages project name if different from botcraft.
 
 In Cloudflare Workers & Pages, create a **Pages** project using Git integration. Choose your repository and production branch. Use these settings.
 
@@ -46,7 +46,7 @@ Enter the public variables before the first build. Set the runtime bindings unde
 | GEMINI_API_KEY | **Secret**. Optional for AI generation. FAQ drafts fall back to templates without it. |
 | GEMINI_MODEL | Optional model available to your account. Defaults to gemini-3.1-flash-lite. |
 
-Everything prefixed VITE_ is visible in the browser. Never use that prefix for server secrets. Remove obsolete API_ORIGIN and API_PROXY_SECRET settings. Leave both Telegram webhook routes publicly reachable over HTTPS. BotForge verifies Telegram's secret header.
+Everything prefixed VITE_ is visible in the browser. Never use that prefix for server secrets. Remove obsolete API_ORIGIN and API_PROXY_SECRET settings. Leave both Telegram webhook routes publicly reachable over HTTPS. BotCraft verifies Telegram's secret header.
 
 ## 4. Activate the deployment
 

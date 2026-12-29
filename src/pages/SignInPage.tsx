@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { AppRoute, UserSession } from '../types';
 import { getSupabaseClient } from '../lib/supabase';
-import { BotForgeLogo } from '../components/BotForgeLogo';
+import { BotCraftLogo } from '../components/BotCraftLogo';
 import { PublicHeader } from '../components/PublicHeader';
 import { PublicFooter } from '../components/PublicFooter';
 
@@ -19,7 +19,7 @@ interface StoredUser {
   provider: 'password' | 'google';
 }
 
-const STORAGE_USERS_KEY = 'botforge_users_v1';
+const STORAGE_USERS_KEY = 'botcraft_users_v1';
 
 function loadRegisteredUsers(): StoredUser[] {
   try {
@@ -57,7 +57,7 @@ function getInitials(value: string): string {
   if (parts.length >= 2) {
     return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
   }
-  return (clean.slice(0, 2) || 'BF').toUpperCase();
+  return (clean.slice(0, 2) || 'BC').toUpperCase();
 }
 
 export function SignInPage({ session, redirectTo, onNavigate, onSignIn }: SignInPageProps) {
@@ -270,15 +270,15 @@ export function SignInPage({ session, redirectTo, onNavigate, onSignIn }: SignIn
         <div className="w-full max-w-md flex flex-col gap-5 sm:gap-6 riso-reveal">
           {/* Brand Header */}
           <div className="flex flex-col items-center gap-3 text-center">
-            <BotForgeLogo className="w-11 h-11 sm:w-12 sm:h-12" />
+            <BotCraftLogo className="w-11 h-11 sm:w-12 sm:h-12" />
             <div className="flex flex-col gap-1">
               <h1 className="font-headline text-headline-md text-on-surface">
-                {mode === 'signin' ? 'Sign in to BotForge' : 'Create your BotForge account'}
+                {mode === 'signin' ? 'Sign in to BotCraft' : 'Create your BotCraft account'}
               </h1>
               <p className="text-body-md text-on-surface-variant">
                 {mode === 'signin'
                   ? 'Already registered? Sign in to manage your bots and FAQs.'
-                  : 'New to BotForge? Register to build and launch your Telegram bot.'}
+                  : 'New to BotCraft? Register to build and launch your Telegram bot.'}
               </p>
             </div>
           </div>
@@ -571,7 +571,7 @@ export function SignInPage({ session, redirectTo, onNavigate, onSignIn }: SignIn
 
           {mode === 'signin' ? (
             <p className="text-body-sm text-on-surface-variant text-center">
-              New to BotForge?{' '}
+              New to BotCraft?{' '}
               <button
                 type="button"
                 onClick={() => switchMode('signup')}

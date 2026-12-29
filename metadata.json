@@ -1,5 +1,5 @@
 {
-  "name": "BotForge",
+  "name": "BotCraft",
   "description": "Build and manage custom Telegram FAQ bots for local businesses with instant cosine matching and zero per-message AI token cost.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

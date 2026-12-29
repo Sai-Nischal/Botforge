@@ -96,7 +96,7 @@ export function BotProfileEditor({ botHandle, businessName, onToast }: BotProfil
           setDisconnectedReason(
             typeof data?.reason === 'string'
               ? data.reason
-              : `@${cleanHandle} is not connected to BotForge yet.`
+              : `@${cleanHandle} is not connected to BotCraft yet.`
           );
         }
       })
@@ -278,7 +278,7 @@ export function BotProfileEditor({ botHandle, businessName, onToast }: BotProfil
             />
           ) : (
             <span className="font-headline text-headline-sm text-on-surface">
-              {initials || 'BF'}
+              {initials || 'BC'}
             </span>
           )}
         </div>

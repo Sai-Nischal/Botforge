@@ -16,8 +16,8 @@ const INFO_MODALS: Record<string, InfoModalContent> = {
     body: 'Start by adding your business hours, address, and services in Step 1. Gemini generates 12 tailored FAQs grounded in your profile, and the top 6 become instant Telegram quick-reply buttons. Edit them anytime inside your Dashboard.',
   },
   contact: {
-    title: 'Contact BotForge',
-    body: 'Have a question about launching your Telegram FAQ bot or self-hosting BotForge? Reach out on LinkedIn, Instagram, or GitHub using the social links in the footer.',
+    title: 'Contact BotCraft',
+    body: 'Have a question about launching your Telegram FAQ bot or self-hosting BotCraft? Reach out on LinkedIn, Instagram, or GitHub using the social links in the footer.',
   },
   guide: {
     title: 'Telegram Setup Guide',
@@ -37,7 +37,7 @@ const INFO_MODALS: Record<string, InfoModalContent> = {
   },
   security: {
     title: 'Security & AES-256-GCM',
-    body: 'BotForge is designed to encrypt Telegram bot tokens at rest with AES-256-GCM and keep multi-tenant workspaces strictly isolated. API credentials remain server-side only.',
+    body: 'BotCraft is designed to encrypt Telegram bot tokens at rest with AES-256-GCM and keep multi-tenant workspaces strictly isolated. API credentials remain server-side only.',
   },
 };
 
@@ -60,7 +60,7 @@ export function PublicFooter({ onNavigate }: PublicFooterProps) {
                     className="group inline-flex items-center gap-2.5 self-start transition-transform duration-150 hover:-translate-y-0.5"
                   >
                     <span className="font-headline text-headline-sm text-on-surface transition-colors duration-150 group-hover:text-primary">
-                      BotForge
+                      BotCraft
                     </span>
                     <span className="rounded-full bg-surface-variant border border-outline-variant px-2 py-0.5 text-label-sm text-on-surface transition-transform duration-150 group-hover:-rotate-2 group-hover:shadow-[2px_2px_0px_#0078BF]">
                       Telegram FAQ SaaS
@@ -204,7 +204,7 @@ export function PublicFooter({ onNavigate }: PublicFooterProps) {
 
           {/* Slim Bottom Bar */}
           <div className="px-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-body-sm text-on-surface-variant">
-            <p>© 2026 BotForge. All rights reserved.</p>
+            <p>© 2026 BotCraft. All rights reserved.</p>
             <p className="font-mono text-label-sm uppercase tracking-wider">
               AES-256-GCM Encrypted · Zero-Cost Matching
             </p>

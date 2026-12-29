@@ -10,7 +10,7 @@ export const DEMO_LANDING_FAQS: FAQItem[] = [
   {
     id: 'demo-2',
     question: 'Pricing & plans?',
-    answer: 'BotForge is free to test with instant FAQ replies.',
+    answer: 'BotCraft is free to test with instant FAQ replies.',
     hits: 0,
   },
   {

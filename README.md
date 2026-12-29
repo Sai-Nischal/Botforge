@@ -1,4 +1,4 @@
-# BotForge
+# BotCraft
 
 Deploy the React dashboard and API as one Cloudflare Pages project. Pages Functions handle Telegram webhooks, FAQ generation and lead management. Supabase provides authentication, Postgres and temporary state for each conversation.
 

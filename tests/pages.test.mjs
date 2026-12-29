@@ -70,9 +70,9 @@ before(async () => {
       if (params.get('limit') === '0') return Response.json([]);
       if (path.includes('/rpc/')) {
         const statement = {
-          bf_sync: 'select bf_sync($1,$2::jsonb) as result',
-          bf_event: 'select bf_event($1,$2,$3,$4,$5) as result',
-          bf_state: 'select bf_state($1,$2,$3::jsonb,$4) as result',
+          bc_sync: 'select bc_sync($1,$2::jsonb) as result',
+          bc_event: 'select bc_event($1,$2,$3,$4,$5) as result',
+          bc_state: 'select bc_state($1,$2,$3::jsonb,$4) as result',
         }[pathEnd];
         const args = Object.values(body).map((v) =>
           v && typeof v === 'object' ? JSON.stringify(v) : v,
@@ -304,7 +304,7 @@ test('Callbacks, deduplication, notification links, status and deletion across i
   await choose();
   await hook(message(12, { contact: { ...contact, user_id: 44 } }));
   await choose();
-  await sql("update botforge_state set expires_at=now()-interval '1 minute' where key like 'flow:%'");
+  await sql("update botcraft_state set expires_at=now()-interval '1 minute' where key like 'flow:%'");
   await hook(message(12, { contact }));
   assert.equal((await api(leadPath)).leads.length, 0);
   await choose();
@@ -333,9 +333,9 @@ test('Rerunning schema retains existing data and browser roles cannot read priva
   assert.equal((await sql('select * from businesses')).length, 1);
   for (const role of ['anon', 'authenticated']) {
     await db.exec('reset role;set role ' + role);
-    await assert.rejects(sql('select * from botforge_state'), /permission denied/);
+    await assert.rejects(sql('select * from botcraft_state'), /permission denied/);
     await assert.rejects(sql('select * from leads'), /permission denied/);
     await assert.rejects(sql('update bots set telegram_bot_id=42'), /permission denied/);
-    await assert.rejects(sql("select bf_state('get','test')"), /permission denied/);
+    await assert.rejects(sql("select bc_state('get','test')"), /permission denied/);
   }
 });

@@ -129,7 +129,7 @@ export class Database {
     v: Body | null = null,
     ttl = 600,
   ) {
-    return this.rest('rpc/bf_state', 'POST', { op, k, v, ttl });
+    return this.rest('rpc/bc_state', 'POST', { op, k, v, ttl });
   }
   async sync(uid: string, items: Body[]) {
     if (!Array.isArray(items) || !items.length || items.length > 25)
@@ -137,7 +137,7 @@ export class Database {
     const rows = items.map(sanitize);
     if (new Set(rows.map((i) => i.botHandle)).size !== rows.length)
       throw new ApiError(400, 'Duplicate bot usernames.');
-    return this.rest('rpc/bf_sync', 'POST', { uid, items: rows });
+    return this.rest('rpc/bc_sync', 'POST', { uid, items: rows });
   }
   async bots(uid?: string, handle?: string): Promise<Bot[]> {
     if (!uid && !handle) throw new ApiError(400, 'Missing bot scope.');
@@ -218,7 +218,7 @@ export class Database {
     return bot;
   }
   event(bot: Bot, question: string, faq: FAQItem | null, score: number, origin: string) {
-    return this.rest('rpc/bf_event', 'POST', {
+    return this.rest('rpc/bc_event', 'POST', {
       bid: bot.id,
       question_text: question,
       faq_id: faq?.id ?? null,

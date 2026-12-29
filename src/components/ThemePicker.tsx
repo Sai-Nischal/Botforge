@@ -40,7 +40,7 @@ export function ThemePicker() {
                 className="flex w-full items-center gap-3 rounded px-2 py-2 text-label-md hover:bg-surface-container-high aria-pressed:bg-secondary-container"
                 onClick={() => {
                   document.documentElement.dataset.theme = value;
-                  try { localStorage.setItem('botforge_theme', value); } catch {}
+                  try { localStorage.setItem('botcraft_theme', value); } catch {}
                   setTheme(value);
                   setOpen(false);
                   trigger.current?.focus();

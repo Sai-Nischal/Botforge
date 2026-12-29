@@ -43,7 +43,7 @@ export function RisoChrome() {
         <div
           role="status"
           aria-live="polite"
-          aria-label="Loading BotForge"
+          aria-label="Loading BotCraft"
           className={`fixed inset-0 z-[9999] bg-surface riso-paper flex flex-col items-center justify-center gap-4 transition-opacity duration-200 ${
             loaderPhase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
           }`}
@@ -54,7 +54,7 @@ export function RisoChrome() {
                 print
               </span>
             </div>
-            <span className="font-headline text-headline-md text-on-surface">Inking BotForge…</span>
+            <span className="font-headline text-headline-md text-on-surface">Inking BotCraft…</span>
           </div>
           <div className="w-56 h-2.5 rounded-full border-2 border-outline-variant bg-surface-container-lowest overflow-hidden relative">
             <div className="riso-loader-bar absolute inset-y-0 w-24 rounded-full bg-gradient-to-r from-primary via-secondary to-tertiary" />

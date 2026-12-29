@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BotForge — Telegram FAQ Bots for Local Businesses</title>
+  <title>BotCraft — Telegram FAQ Bots for Local Businesses</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="bbcbea1428173429===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -203,7 +203,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <rect x="44.5" y="55" width="8.5" height="12" rx="4.25" fill="#FFE800"></rect>
             <rect x="67" y="55" width="8.5" height="12" rx="4.25" fill="#FFE800"></rect>
           </svg>
-          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface transition-colors duration-150 group-hover:text-primary">BotForge</span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface transition-colors duration-150 group-hover:text-primary">BotCraft</span>
         </a>
 
         <nav aria-label="Primary" class="hidden md:flex items-center gap-3">
@@ -317,7 +317,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Claim @username in Telegram</h3>
               <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
-                Tap the <span class="font-mono text-mono-md text-secondary">t.me/newbot</span> deep-link. BotForge encrypts your token with AES-256-GCM and registers your live webhook automatically.
+                Tap the <span class="font-mono text-mono-md text-secondary">t.me/newbot</span> deep-link. BotCraft encrypts your token with AES-256-GCM and registers your live webhook automatically.
               </p>
             </article>
 
@@ -359,11 +359,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="bg-on-surface px-4 py-3 text-inverse-on-surface flex items-center justify-between border-b-2 border-outline-variant">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-full bg-surface-variant border-2 border-outline-variant flex items-center justify-center font-headline text-label-lg text-on-surface">
-                    BF
+                    BC
                   </div>
                   <div class="flex flex-col">
-                    <span data-design-text-token="title-md" class="font-body text-title-md text-inverse-on-surface">BotForge Demo Studio</span>
-                    <span data-design-text-token="mono-md" class="font-mono text-body-sm text-surface-variant">@BotForgeDemoBot · bot</span>
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-inverse-on-surface">BotCraft Demo Studio</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-body-sm text-surface-variant">@BotCraftDemoBot · bot</span>
                   </div>
                 </div>
                 <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center shrink-0 gap-1.5 rounded-full bg-success-container border border-outline-variant px-2.5 py-0.5 text-on-success-container">
@@ -375,7 +375,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <!-- Chat Messages -->
               <div id="preview-chat" class="bg-surface-container-low p-4 flex flex-col gap-3 min-h-[290px] max-h-[340px] overflow-y-auto">
                 <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 max-w-[92%] flex flex-col gap-2">
-                  <p data-design-text-token="title-md" class="text-title-md text-on-surface">BotForge Demo Studio</p>
+                  <p data-design-text-token="title-md" class="text-title-md text-on-surface">BotCraft Demo Studio</p>
                   <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">
                     Open Mon–Sat · 9:00 AM – 8:00 PM · Instant FAQ replies
                   </p>
@@ -386,7 +386,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <button type="button" onclick="sendPreviewFaq(&#39;Opening hours?&#39;, &#39;We are open Monday to Saturday from 9:00 AM to 8:00 PM.&#39;)" class="riso-btn rounded-sm bg-surface-variant px-2.5 py-1.5 text-left text-label-sm text-on-surface hover:bg-surface-container-high">
                       Opening hours?
                     </button>
-                    <button type="button" onclick="sendPreviewFaq(&#39;Pricing &amp; plans?&#39;, &#39;BotForge is 100% free with zero per-message AI token fees.&#39;)" class="riso-btn rounded-sm bg-surface-variant px-2.5 py-1.5 text-left text-label-sm text-on-surface hover:bg-surface-container-high">
+                    <button type="button" onclick="sendPreviewFaq(&#39;Pricing &amp; plans?&#39;, &#39;BotCraft is 100% free with zero per-message AI token fees.&#39;)" class="riso-btn rounded-sm bg-surface-variant px-2.5 py-1.5 text-left text-label-sm text-on-surface hover:bg-surface-container-high">
                       Pricing &amp; plans?
                     </button>
                     <button type="button" onclick="sendPreviewFaq(&#39;How to book?&#39;, &#39;Message us your preferred date and time right here—we confirm within 10 minutes.&#39;)" class="riso-btn rounded-sm bg-surface-variant px-2.5 py-1.5 text-left text-label-sm text-on-surface hover:bg-surface-container-high">
@@ -401,7 +401,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <!-- Interactive Input Bar -->
               <form onsubmit="handlePreviewSubmit(event)" class="border-t border-outline-variant bg-surface-container-lowest p-3 flex items-center gap-2">
-                <input id="preview-input" type="text" placeholder="Ask @BotForgeDemoBot (e.g. hours, pricing, booking)..." class="flex-1 rounded-md border border-outline-variant bg-surface px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <input id="preview-input" type="text" placeholder="Ask @BotCraftDemoBot (e.g. hours, pricing, booking)..." class="flex-1 rounded-md border border-outline-variant bg-surface px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
                 <button type="submit" aria-label="Send message to preview bot" class="riso-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary hover:bg-primary-container">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
                 </button>
@@ -495,7 +495,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <!-- Brand + Follow Us -->
               <div class="md:col-span-5 flex flex-col gap-4">
                 <a href="#" class="group inline-flex items-center gap-2.5 self-start transition-transform duration-150 hover:-translate-y-0.5">
-                  <span class="font-headline text-headline-sm text-on-surface transition-colors duration-150 group-hover:text-primary">BotForge</span>
+                  <span class="font-headline text-headline-sm text-on-surface transition-colors duration-150 group-hover:text-primary">BotCraft</span>
                   <span class="rounded-full bg-surface-variant border border-outline-variant px-2 py-0.5 text-label-sm text-on-surface transition-transform duration-150 group-hover:rotate-[-2deg] group-hover:shadow-[2px_2px_0px_#0078BF]">Telegram FAQ SaaS</span>
                 </a>
                 <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant max-w-sm">
@@ -578,7 +578,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Slim Bottom Bar -->
         <div class="px-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-body-sm text-on-surface-variant">
-          <p data-design-text-token="body-sm">© 2026 BotForge. All rights reserved.</p>
+          <p data-design-text-token="body-sm">© 2026 BotCraft. All rights reserved.</p>
           <p data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider">
             AES-256-GCM Encrypted · Zero-Cost Matching
           </p>
@@ -591,7 +591,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     const faqKnowledge = [
       { keys: ['hour', 'time', 'timing', 'open', 'close'], q: 'Opening hours?', a: 'We are open Monday to Saturday from 9:00 AM to 8:00 PM.' },
-      { keys: ['price', 'pricing', 'plan', 'free', 'cost', 'token'], q: 'Pricing & plans?', a: 'BotForge is 100% free with zero per-message AI token fees.' },
+      { keys: ['price', 'pricing', 'plan', 'free', 'cost', 'token'], q: 'Pricing & plans?', a: 'BotCraft is 100% free with zero per-message AI token fees.' },
       { keys: ['book', 'booking', 'appointment', 'date', 'slot'], q: 'How to book?', a: 'Message us your preferred date and time right here—we confirm within 10 minutes.' },
       { keys: ['safe', 'security', 'secure', 'encrypt', 'data', 'aes'], q: 'Is my data safe?', a: 'All bot tokens are encrypted with AES-256-GCM and isolated per workspace.' }
     ];
@@ -634,12 +634,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
   <!-- Risograph Inking Press Loading Screen -->
-  <div id="riso-loader" role="status" aria-live="polite" aria-label="Loading BotForge" class="fixed inset-0 z-[9999] bg-surface riso-paper flex flex-col items-center justify-center gap-4">
+  <div id="riso-loader" role="status" aria-live="polite" aria-label="Loading BotCraft" class="fixed inset-0 z-[9999] bg-surface riso-paper flex flex-col items-center justify-center gap-4">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded border-2 border-outline-variant bg-on-surface flex items-center justify-center shadow-[3px_3px_0px_#E63E85]">
         <span class="material-symbols-outlined text-[22px] text-inverse-primary" aria-hidden="true">print</span>
       </div>
-      <span class="font-headline text-headline-md text-on-surface">Inking BotForge…</span>
+      <span class="font-headline text-headline-md text-on-surface">Inking BotCraft…</span>
     </div>
     <div class="w-56 h-2.5 rounded-full border-2 border-outline-variant bg-surface-container-lowest overflow-hidden relative">
       <div class="riso-bar absolute inset-y-0 w-24 rounded-full bg-gradient-to-r from-primary via-secondary to-tertiary"></div>

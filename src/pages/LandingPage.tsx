@@ -243,7 +243,7 @@ export function LandingPage({
                   Claim @username in Telegram
                 </h3>
                 <p className="text-body-md text-on-surface-variant">
-                  Tap the <span className="font-mono text-mono-md text-secondary">t.me/newbot</span> deep-link. BotForge encrypts your token with AES-256-GCM and registers your live webhook automatically.
+                  Tap the <span className="font-mono text-mono-md text-secondary">t.me/newbot</span> deep-link. BotCraft encrypts your token with AES-256-GCM and registers your live webhook automatically.
                 </p>
               </article>
 
@@ -290,14 +290,14 @@ export function LandingPage({
                 <div className="bg-on-surface px-4 py-3 text-inverse-on-surface flex items-center justify-between border-b-2 border-outline-variant">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 shrink-0 rounded-full bg-surface-variant border-2 border-outline-variant flex items-center justify-center font-headline text-label-lg text-on-surface">
-                      BF
+                      BC
                     </div>
                     <div className="flex flex-col min-w-0">
                       <span className="font-body text-title-md text-inverse-on-surface truncate">
-                        BotForge Demo Studio
+                        BotCraft Demo Studio
                       </span>
                       <span className="font-mono text-body-sm text-surface-variant truncate">
-                        @BotForgeDemoBot · bot
+                        @BotCraftDemoBot · bot
                       </span>
                     </div>
                   </div>
@@ -316,7 +316,7 @@ export function LandingPage({
                   className="bg-surface-container-low p-4 flex flex-col gap-3 min-h-[290px] max-h-[340px] overflow-y-auto"
                 >
                   <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 max-w-[92%] flex flex-col gap-2">
-                    <p className="text-title-md text-on-surface">BotForge Demo Studio</p>
+                    <p className="text-title-md text-on-surface">BotCraft Demo Studio</p>
                     <p className="text-body-sm text-on-surface-variant">
                       Open Mon–Sat · 9:00 AM – 8:00 PM · Instant FAQ replies
                     </p>
@@ -363,7 +363,7 @@ export function LandingPage({
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask @BotForgeDemoBot (e.g. hours, pricing, booking)..."
+                    placeholder="Ask @BotCraftDemoBot (e.g. hours, pricing, booking)..."
                     className="flex-1 min-w-0 rounded-md border border-outline-variant bg-surface px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant/70"
                   />
                   <button

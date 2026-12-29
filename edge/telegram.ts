@@ -142,7 +142,7 @@ async function managerUpdate(env: Env, db: Database, update: Body) {
     if (b.rowId === claim.row && !b.telegramId && (await db.state('take', key))) {
       await register(env, db, b, pending.id, pending.owner);
       await db.state('take', 'managed:' + claim.handle, pending);
-      text = 'Connected @' + claim.handle + '. Return to BotForge.';
+      text = 'Connected @' + claim.handle + '. Return to BotCraft.';
     }
   }
   await telegram(manager(env), 'sendMessage', { chat_id: msg.chat.id, text });

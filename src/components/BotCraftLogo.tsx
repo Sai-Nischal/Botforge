@@ -1,8 +1,8 @@
-interface BotForgeLogoProps {
+interface BotCraftLogoProps {
   className?: string;
 }
 
-export function BotForgeLogo({ className = 'w-9 h-9 shrink-0' }: BotForgeLogoProps) {
+export function BotCraftLogo({ className = 'w-9 h-9 shrink-0' }: BotCraftLogoProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

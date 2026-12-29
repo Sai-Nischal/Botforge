@@ -7,9 +7,9 @@ const SignInPage = lazy(() => import('./pages/SignInPage').then(m => ({ default:
 const OnboardingWizardPage = lazy(() => import('./pages/OnboardingWizardPage').then(m => ({ default: m.OnboardingWizardPage })));
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then(m => ({ default: m.DashboardPage })));
 
-const STORAGE_BIZ_KEY = 'botforge_businesses_v1';
-const STORAGE_SESSION_KEY = 'botforge_session_v1';
-const STORAGE_ACTIVE_BIZ_KEY = 'botforge_active_biz_v1';
+const STORAGE_BIZ_KEY = 'botcraft_businesses_v1';
+const STORAGE_SESSION_KEY = 'botcraft_session_v1';
+const STORAGE_ACTIVE_BIZ_KEY = 'botcraft_active_biz_v1';
 
 const LEGACY_DEMO_IDS = new Set(['biz-kora', 'biz-nair']);
 const LEGACY_DEMO_HANDLES = new Set(['koraespressobot', 'nairdentalbot']);
@@ -64,7 +64,7 @@ function makeInitials(value: string): string {
   if (parts.length >= 2) {
     return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
   }
-  return (clean.slice(0, 2) || 'BF').toUpperCase();
+  return (clean.slice(0, 2) || 'BC').toUpperCase();
 }
 
 export default function App() {

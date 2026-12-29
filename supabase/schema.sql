@@ -1,9 +1,22 @@
--- BotForge | Complete Supabase setup and upgrade
+-- BotCraft | Complete Supabase setup and upgrade
 -- Run the entire file in Supabase Dashboard > SQL Editor as the project administrator.
--- For fresh projects or the original BotForge UUID schema. Back up live databases first.
+-- For fresh projects or the original BotCraft UUID schema. Back up live databases first.
 -- Uses Supabase Auth, its built-in roles and PostgreSQL's built-in UUID generator.
--- This transaction preserves existing rows and replaces only BotForge's named policies.
+-- This transaction preserves existing rows and replaces only BotCraft's named policies.
 BEGIN;
+
+-- Carry over pending requests, indexes and RPC permissions from the preceding release.
+ALTER TABLE IF EXISTS public.botforge_state RENAME TO botcraft_state;
+ALTER INDEX IF EXISTS public.botforge_state_expiry RENAME TO botcraft_state_expiry;
+ALTER INDEX IF EXISTS public.botforge_faq_client RENAME TO botcraft_faq_client;
+DO $migration$
+BEGIN
+  IF to_regprocedure('public.bf_state(text,text,jsonb,integer)') IS NOT NULL THEN
+    ALTER FUNCTION public.bf_state(text,text,jsonb,integer) RENAME TO bc_state;
+    ALTER FUNCTION public.bf_sync(uuid,jsonb) RENAME TO bc_sync;
+    ALTER FUNCTION public.bf_event(uuid,text,uuid,double precision,text) RENAME TO bc_event;
+  END IF;
+END $migration$;
 
 -- 1. BUSINESSES TABLE
 CREATE TABLE IF NOT EXISTS public.businesses (
@@ -24,7 +37,7 @@ CREATE TABLE IF NOT EXISTS public.businesses (
 -- Allow server-synced bots created before Supabase Auth login while keeping RLS intact
 ALTER TABLE public.businesses ALTER COLUMN user_id DROP NOT NULL;
 
--- Add BotForge profile & analytics columns safely
+-- Add BotCraft profile & analytics columns safely
 ALTER TABLE public.businesses ADD COLUMN IF NOT EXISTS opening_time TEXT DEFAULT '';
 ALTER TABLE public.businesses ADD COLUMN IF NOT EXISTS closing_time TEXT DEFAULT '';
 ALTER TABLE public.businesses ADD COLUMN IF NOT EXISTS services TEXT DEFAULT '';
@@ -123,7 +136,7 @@ CREATE POLICY "service_role_faqs" ON public.faqs FOR ALL TO service_role USING (
 DROP POLICY IF EXISTS "service_role_query_logs" ON public.query_logs;
 CREATE POLICY "service_role_query_logs" ON public.query_logs FOR ALL TO service_role USING (true);
 
--- Lead data is accessible only through the authenticated BotForge server.
+-- Lead data is accessible only through the authenticated BotCraft server.
 create table if not exists public.lead_settings (
   bot_id uuid references public.bots(id) on delete cascade,
   owner_id uuid references auth.users(id) on delete cascade,
@@ -158,42 +171,42 @@ grant select,insert,update,delete on public.leads, public.lead_settings to servi
 revoke insert, update, delete, truncate on public.businesses, public.bots, public.faqs,
   public.query_logs from public, anon, authenticated;
 alter table public.faqs add column if not exists client_id text;
-create unique index if not exists botforge_faq_client on public.faqs(business_id,client_id);
+create unique index if not exists botcraft_faq_client on public.faqs(business_id,client_id);
 alter table public.bots add column if not exists telegram_owner_id bigint;
 
 -- Temporary per-chat consent, pairing links, and webhook retry records.
-create table if not exists public.botforge_state (
+create table if not exists public.botcraft_state (
   key text primary key,
   payload jsonb not null,
   expires_at timestamptz not null
 );
-alter table public.botforge_state enable row level security;
-revoke all on public.botforge_state from public, anon, authenticated;
-grant select,insert,update,delete on public.botforge_state to service_role;
-create index if not exists botforge_state_expiry on public.botforge_state(expires_at);
+alter table public.botcraft_state enable row level security;
+revoke all on public.botcraft_state from public, anon, authenticated;
+grant select,insert,update,delete on public.botcraft_state to service_role;
+create index if not exists botcraft_state_expiry on public.botcraft_state(expires_at);
 
-create or replace function public.bf_state(op text, k text, v jsonb default null, ttl integer default 600)
+create or replace function public.bc_state(op text, k text, v jsonb default null, ttl integer default 600)
 returns jsonb language plpgsql set search_path = public,pg_temp as $$
 declare result jsonb;
 begin
   if op='get' then
-    select payload into result from botforge_state where key=k and expires_at>now();
+    select payload into result from botcraft_state where key=k and expires_at>now();
   elsif op='take' then
-    delete from botforge_state where key=k and expires_at>now()
+    delete from botcraft_state where key=k and expires_at>now()
       and (v is null or payload @> v) returning payload into result;
   elsif op='clear' then
-    delete from botforge_state where starts_with(key,k);
+    delete from botcraft_state where starts_with(key,k);
   elsif op in ('put','claim') then
-    delete from botforge_state where expires_at<=now();
-    insert into botforge_state(key,payload,expires_at) values(k,v,now()+make_interval(secs=>ttl))
+    delete from botcraft_state where expires_at<=now();
+    insert into botcraft_state(key,payload,expires_at) values(k,v,now()+make_interval(secs=>ttl))
       on conflict(key) do update set payload=excluded.payload,expires_at=excluded.expires_at
-      where op='put' or botforge_state.expires_at<=now() returning payload into result;
+      where op='put' or botcraft_state.expires_at<=now() returning payload into result;
   else raise exception 'Unknown state action'; end if;
   return result;
 end $$;
 
 -- One atomic, owner-scoped transaction. Preserve existing FAQ IDs and hit counts.
-create or replace function public.bf_sync(uid uuid, items jsonb)
+create or replace function public.bc_sync(uid uuid, items jsonb)
 returns integer language plpgsql set search_path = public,pg_temp as $$
 declare item jsonb; h text; bid uuid; owner uuid; f jsonb; fid uuid; idx integer; keep uuid[]; external_id text;
 begin
@@ -237,7 +250,7 @@ begin
   return jsonb_array_length(items);
 end $$;
 
-create or replace function public.bf_event(bid uuid, question_text text, faq_id uuid, similarity double precision, origin text)
+create or replace function public.bc_event(bid uuid, question_text text, faq_id uuid, similarity double precision, origin text)
 returns jsonb language plpgsql set search_path = public,pg_temp as $$
 declare q text; stats jsonb;
 begin
@@ -253,19 +266,19 @@ begin
   return stats;
 end $$;
 
-revoke execute on function public.bf_sync(uuid,jsonb),public.bf_state(text,text,jsonb,integer),
-  public.bf_event(uuid,text,uuid,double precision,text) from public,anon,authenticated;
-grant execute on function public.bf_sync(uuid,jsonb),public.bf_state(text,text,jsonb,integer),
-  public.bf_event(uuid,text,uuid,double precision,text) to service_role;
+revoke execute on function public.bc_sync(uuid,jsonb),public.bc_state(text,text,jsonb,integer),
+  public.bc_event(uuid,text,uuid,double precision,text) from public,anon,authenticated;
+grant execute on function public.bc_sync(uuid,jsonb),public.bc_state(text,text,jsonb,integer),
+  public.bc_event(uuid,text,uuid,double precision,text) to service_role;
 
 -- Ask Supabase's REST API to refresh its schema after commit.
 NOTIFY pgrst, 'reload schema';
 COMMIT;
 
 -- Expect seven rows, each with row_security_enabled = true.
-SELECT c.relname AS botforge_table, c.relrowsecurity AS row_security_enabled
+SELECT c.relname AS botcraft_table, c.relrowsecurity AS row_security_enabled
 FROM pg_catalog.pg_class c
 JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
 WHERE n.nspname = 'public' AND c.relkind = 'r'
-  AND c.relname IN ('businesses', 'bots', 'faqs', 'query_logs', 'lead_settings', 'leads', 'botforge_state')
+  AND c.relname IN ('businesses', 'bots', 'faqs', 'query_logs', 'lead_settings', 'leads', 'botcraft_state')
 ORDER BY c.relname;

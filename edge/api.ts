@@ -41,7 +41,7 @@ async function route(request: Request, env: Env) {
         'query_logs?select=id',
         'lead_settings?select=enabled',
         'leads?select=id',
-        'botforge_state?select=key',
+        'botcraft_state?select=key',
       ].map((q) => db.rest(q + '&limit=0')),
     );
     await db.state('get', 'health');

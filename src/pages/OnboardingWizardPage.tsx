@@ -80,7 +80,7 @@ export function OnboardingWizardPage({
   // Step 4 copy state
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [savedBizId] = useState(() => `biz-${Date.now().toString(36)}`);
-  const [webhookSlug] = useState(() => `bf_${Math.random().toString(36).slice(2, 6)}`);
+  const [webhookSlug] = useState(() => `bc_${Math.random().toString(36).slice(2, 6)}`);
 
   const handlePlaceFetched = useCallback((details: FetchedPlaceDetails) => {
     if (details.name) {
@@ -508,7 +508,7 @@ export function OnboardingWizardPage({
                 Tell us about your business
               </h1>
               <p className="text-body-md text-on-surface-variant">
-                Enter your hours, services, and contact info—or fetch them from Google Maps—so BotForge can generate tailored customer FAQs.
+                Enter your hours, services, and contact info—or fetch them from Google Maps—so BotCraft can generate tailored customer FAQs.
               </p>
             </div>
 
@@ -954,7 +954,7 @@ export function OnboardingWizardPage({
                         Open your pre-filled Telegram link
                       </h2>
                       <span className="font-mono text-label-sm text-secondary">
-                        BotForge → You → Telegram
+                        BotCraft → You → Telegram
                       </span>
                     </div>
                     <p className="text-body-sm text-on-surface-variant">
@@ -1001,11 +1001,11 @@ export function OnboardingWizardPage({
                         Tap Confirm in Telegram
                       </h2>
                       <span className="font-mono text-label-sm text-secondary">
-                        Telegram → BotForge
+                        Telegram → BotCraft
                       </span>
                     </div>
                     <p className="text-body-sm text-on-surface-variant">
-                      The moment you tap <span className="font-medium text-on-surface">Confirm</span> inside Telegram, Telegram immediately pings BotForge to let us know your new bot was just created.
+                      The moment you tap <span className="font-medium text-on-surface">Confirm</span> inside Telegram, Telegram immediately pings BotCraft to let us know your new bot was just created.
                     </p>
                   </div>
                 </div>
@@ -1020,7 +1020,7 @@ export function OnboardingWizardPage({
                         Automatic key &amp; webhook handshake
                       </h2>
                       <span className="font-mono text-label-sm text-secondary">
-                        BotForge → Telegram
+                        BotCraft → Telegram
                       </span>
                     </div>
                     <p className="text-body-sm text-on-surface-variant">
@@ -1061,7 +1061,7 @@ export function OnboardingWizardPage({
                 {telegramStatus && !telegramStatus.configured && (
                   <div className="rounded-lg border-2 border-outline-variant bg-warning-container/70 p-3.5 text-body-sm text-on-warning-container">
                     Add <span className="font-mono font-medium">TELEGRAM_MANAGER_BOT_TOKEN</span> in{' '}
-                    <span className="font-medium">Cloudflare Pages → Settings → Variables and Secrets</span> so BotForge can automatically connect @{cleanHandle || 'your_bot'} and reply to customer messages.
+                    <span className="font-medium">Cloudflare Pages → Settings → Variables and Secrets</span> so BotCraft can automatically connect @{cleanHandle || 'your_bot'} and reply to customer messages.
                   </div>
                 )}
 
@@ -1293,7 +1293,7 @@ export function OnboardingWizardPage({
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="rounded-xl border-2 border-outline-variant bg-surface p-4 flex flex-col gap-1.5">
                   <span className="font-mono text-label-sm text-secondary">
-                    1. Telegram → BotForge
+                    1. Telegram → BotCraft
                   </span>
                   <h3 className="font-headline text-title-md text-on-surface">
                     Customer asks a question
@@ -1301,30 +1301,30 @@ export function OnboardingWizardPage({
                   <p className="text-body-sm text-on-surface-variant">
                     A customer types{' '}
                     <span className="font-medium text-on-surface">&quot;What are your timings?&quot;</span>{' '}
-                    in Telegram, and Telegram forwards it straight to BotForge.
+                    in Telegram, and Telegram forwards it straight to BotCraft.
                   </p>
                 </div>
 
                 <div className="rounded-xl border-2 border-outline-variant bg-surface p-4 flex flex-col gap-1.5">
                   <span className="font-mono text-label-sm text-secondary">
-                    2. BotForge Database
+                    2. BotCraft Database
                   </span>
                   <h3 className="font-headline text-title-md text-on-surface">
                     Instant FAQ lookup
                   </h3>
                   <p className="text-body-sm text-on-surface-variant">
-                    BotForge matches the question against your saved{' '}
+                    BotCraft matches the question against your saved{' '}
                     <span className="font-mono text-on-surface">faqs</span> database in milliseconds.
                   </p>
                 </div>
 
                 <div className="rounded-xl border-2 border-outline-variant bg-surface p-4 flex flex-col gap-1.5">
                   <span className="font-mono text-label-sm text-secondary">
-                    3. BotForge → Telegram
+                    3. BotCraft → Telegram
                   </span>
                   <h3 className="font-headline text-title-md text-on-surface">Answer sent back</h3>
                   <p className="text-body-sm text-on-surface-variant">
-                    BotForge tells Telegram to deliver the exact FAQ answer back to that customer automatically.
+                    BotCraft tells Telegram to deliver the exact FAQ answer back to that customer automatically.
                   </p>
                 </div>
               </div>

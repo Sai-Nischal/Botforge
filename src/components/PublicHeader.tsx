@@ -1,6 +1,6 @@
 import { ThemePicker } from './ThemePicker';
 import { AppRoute, UserSession } from '../types';
-import { BotForgeLogo } from './BotForgeLogo';
+import { BotCraftLogo } from './BotCraftLogo';
 
 interface PublicHeaderProps {
   currentRoute: AppRoute;
@@ -26,9 +26,9 @@ export function PublicHeader({ currentRoute, session, onNavigate }: PublicHeader
           onClick={() => onNavigate('landing')}
           className="group flex items-center gap-1.5 sm:gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded whitespace-nowrap shrink-0"
         >
-          <BotForgeLogo className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 transition-transform duration-150 group-hover:scale-105 group-hover:-rotate-6" />
-          <span className="public-brand font-headline text-[17px] leading-none sm:text-headline-sm text-on-surface transition-colors duration-150 group-hover:text-primary">
-            BotForge
+          <BotCraftLogo className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 transition-transform duration-150 group-hover:scale-105 group-hover:-rotate-6" />
+          <span className="public-brand font-headline text-[17px] font-[750] tracking-[-0.04em] leading-none sm:text-[22px] text-on-surface transition-colors duration-150 group-hover:text-primary">
+            BotCraft
           </span>
         </button>
 

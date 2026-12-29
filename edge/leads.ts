@@ -142,7 +142,7 @@ export async function callbackFlow(
     if (s.notify_chat)
       await send(
         s.notify_chat,
-        'New callback request for ' + b.name + '. Open BotForge → Dashboard → Leads to follow up.',
+        'New callback request for ' + b.name + '. Open BotCraft → Dashboard → Leads to follow up.',
       ).catch(() => console.warn('Lead alert could not be delivered.'));
     return 'handled';
   }

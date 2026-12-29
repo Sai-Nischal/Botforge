@@ -5,19 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       try {
-        const theme = localStorage.getItem('botforge_theme');
+        // Migrate saved settings once on existing installations.
+        for (const suffix of ['theme','businesses_v1','session_v1','active_biz_v1','users_v1']) {
+          const oldKey = 'botforge_' + suffix;
+          const key = 'botcraft_' + suffix;
+          const saved = localStorage.getItem(oldKey);
+          if (saved !== null && localStorage.getItem(key) === null) localStorage.setItem(key, saved);
+          if (saved !== null) localStorage.removeItem(oldKey);
+        }
+        const theme = localStorage.getItem('botcraft_theme');
         if (['midnight', 'pine', 'plum'].includes(theme)) document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
-    <title>BotForge — Telegram FAQ Bots for Local Businesses</title>
+    <title>BotCraft — Telegram FAQ Bots for Local Businesses</title>
     <meta name="description" content="Build and manage custom Telegram FAQ bots for local businesses with instant cosine matching and zero per-message AI token cost." />
-    <meta property="og:title" content="BotForge — Telegram FAQ Bots for Local Businesses" />
+    <meta property="og:title" content="BotCraft — Telegram FAQ Bots for Local Businesses" />
     <meta property="og:description" content="Build and manage custom Telegram FAQ bots for local businesses with instant cosine matching and zero per-message AI token cost." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   </head>
   <body class="bg-surface text-on-surface font-body antialiased riso-paper">

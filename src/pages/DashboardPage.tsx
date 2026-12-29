@@ -17,7 +17,7 @@ import {
   parseServicesFallback,
 } from '../types';
 import { matchFaqByCosine } from '../lib/matcher';
-import { BotForgeLogo } from '../components/BotForgeLogo';
+import { BotCraftLogo } from '../components/BotCraftLogo';
 import { BotProfileEditor } from '../components/BotProfileEditor';
 import { QRCodeCard } from '../components/QRCodeCard';
 
@@ -138,8 +138,8 @@ export function DashboardPage({
               onClick={() => onNavigate('landing')}
               className="flex items-center gap-2 shrink-0 group"
             >
-              <BotForgeLogo className="w-8 h-8 shrink-0" />
-              <span className="font-headline text-headline-sm text-on-surface">BotForge</span>
+              <BotCraftLogo className="w-8 h-8 shrink-0" />
+              <span className="font-headline text-headline-sm text-on-surface">BotCraft</span>
             </button>
             <div className="ml-auto"><ThemePicker /></div>
             <button
@@ -458,9 +458,9 @@ export function DashboardPage({
               onClick={() => onNavigate('landing')}
               className="flex items-center gap-1.5 sm:gap-2 shrink-0 group"
             >
-              <BotForgeLogo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 transition-transform duration-150 group-hover:-rotate-6" />
+              <BotCraftLogo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 transition-transform duration-150 group-hover:-rotate-6" />
               <span className="hidden sm:inline font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors">
-                BotForge
+                BotCraft
               </span>
             </button>
 
