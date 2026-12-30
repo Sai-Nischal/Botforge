@@ -124,24 +124,20 @@ export function SignInPage({ session, redirectTo, onNavigate, onSignIn }: SignIn
 
       const users = loadRegisteredUsers();
       const existing = users.find((u) => u.email.toLowerCase() === cleanEmail);
-
       if (!existing) {
         setError('No account found for this email. New here? Please sign up to register.');
         setSuggestedMode('signup');
         return;
       }
-
       if (existing.provider === 'google' && !existing.passwordHash) {
         setError('This email was registered with Google. Use "Continue with Google" below.');
         return;
       }
-
       const candidateHash = await hashPassword(cleanEmail, password);
       if (candidateHash !== existing.passwordHash) {
         setError('Incorrect password. Please try again.');
         return;
       }
-
       onSignIn({
         email: existing.email,
         name: existing.name,
@@ -162,7 +158,6 @@ export function SignInPage({ session, redirectTo, onNavigate, onSignIn }: SignIn
 
     const cleanName = fullName.trim();
     const cleanEmail = email.trim().toLowerCase();
-
     if (!cleanName) {
       setError('Please enter your name.');
       return;
@@ -211,7 +206,6 @@ export function SignInPage({ session, redirectTo, onNavigate, onSignIn }: SignIn
 
       const users = loadRegisteredUsers();
       const existing = users.find((u) => u.email.toLowerCase() === cleanEmail);
-
       if (existing) {
         setError('An account already exists for this email. Please sign in instead.');
         setSuggestedMode('signin');
@@ -226,7 +220,6 @@ export function SignInPage({ session, redirectTo, onNavigate, onSignIn }: SignIn
         provider: 'password',
       };
       saveRegisteredUsers([...users, newUser]);
-
       onSignIn({
         email: newUser.email,
         name: newUser.name,
@@ -251,13 +244,24 @@ export function SignInPage({ session, redirectTo, onNavigate, onSignIn }: SignIn
     }
 
     const destination = redirectTo === 'onboarding' ? 'onboarding' : 'dashboard';
+    try {
+      sessionStorage.setItem('botcraft_oauth_dest', destination);
+    } catch {
+      // ignore storage errors
+    }
+
     const { error: oauthErr } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/#${destination}`,
+        redirectTo: `${window.location.origin}/`,
       },
     });
     if (oauthErr) {
+      try {
+        sessionStorage.removeItem('botcraft_oauth_dest');
+      } catch {
+        // ignore storage errors
+      }
       setError(oauthErr.message || 'Could not start Google Sign-In.');
     }
   };
@@ -567,6 +571,34 @@ export function SignInPage({ session, redirectTo, onNavigate, onSignIn }: SignIn
               </span>
               <span>Continue with Google</span>
             </button>
+
+            <p className="text-[12px] text-on-surface-variant text-center leading-relaxed">
+              By continuing, you agree to BotCraft&apos;s{' '}
+              <a
+                href="/terms"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  onNavigate('terms');
+                }}
+                className="text-primary font-medium hover:underline"
+              >
+                Terms of Service
+              </a>{' '}
+              and{' '}
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  onNavigate('privacy');
+                }}
+                className="text-primary font-medium hover:underline"
+              >
+                Privacy Policy
+              </a>
+              .
+            </p>
           </article>
 
           {mode === 'signin' ? (

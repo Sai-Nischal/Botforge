@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       try {
         // Migrate saved settings once on existing installations.
@@ -14,7 +15,7 @@
           if (saved !== null) localStorage.removeItem(oldKey);
         }
         const theme = localStorage.getItem('botcraft_theme');
-        if (['midnight', 'pine', 'plum'].includes(theme)) document.documentElement.dataset.theme = theme;
+        if (theme === 'midnight') document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
     <title>BotCraft — Telegram FAQ Bots for Local Businesses</title>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Terms of Service — BotCraft</title>
+    <meta name="description" content="BotCraft Terms of Service governing account registration, Telegram bot ownership, acceptable use, AI-drafted FAQs, and legal terms." />
+    <script>
+      try {
+        if (localStorage.getItem("botcraft_theme") === "midnight") document.documentElement.dataset.theme = "midnight";
+      } catch {}
+    </script>
+    <style>
+      :root {
+        --bg: #FDFBF6;
+        --panel: #FFFFFF;
+        --panel-low: #F5F2EB;
+        --ink: #1C1C5E;
+        --muted: #4A4A7A;
+        --edge: #1C1C5E;
+        --accent: #C8266B;
+        --link: #0078BF;
+      }
+      :root[data-theme="midnight"] {
+        --bg: #0E111B;
+        --panel: #161A28;
+        --panel-low: #1B2031;
+        --ink: #EEF1FA;
+        --muted: #C2CBE3;
+        --edge: #465073;
+        --accent: #E0367E;
+        --link: #2298DE;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 28px 18px 56px; }
+      .topbar {
+        display: flex; flex-wrap: wrap; align-items: center;
+        justify-content: space-between; gap: 12px; margin-bottom: 24px;
+      }
+      .brand {
+        display: inline-flex; align-items: center; gap: 10px;
+        color: var(--ink); text-decoration: none; font-weight: 800;
+        font-size: 20px; letter-spacing: -0.03em;
+      }
+      .nav { display: flex; gap: 10px; font-size: 14px; }
+      .nav a {
+        color: var(--ink); text-decoration: none; padding: 6px 12px;
+        border: 2px solid var(--edge); border-radius: 8px;
+        background: var(--panel); font-weight: 600;
+      }
+      .nav a.active { background: var(--accent); color: #FFFFFF; }
+      .card {
+        background: var(--panel); border: 2px solid var(--edge);
+        border-radius: 18px; padding: 32px; box-shadow: 4px 4px 0 var(--link);
+      }
+      .eyebrow {
+        font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;
+        text-transform: uppercase; letter-spacing: 0.1em; color: var(--link); margin: 0 0 6px;
+      }
+      h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 34px); line-height: 1.15; }
+      .meta {
+        margin: 0 0 24px; padding-bottom: 16px; border-bottom: 2px solid var(--edge);
+        color: var(--muted); font-size: 14px;
+      }
+      .toc {
+        background: var(--panel-low); border: 2px solid var(--edge);
+        border-radius: 12px; padding: 18px 20px; margin-bottom: 28px;
+      }
+      .toc-title {
+        margin: 0 0 10px; font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink);
+      }
+      .toc-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 6px 20px;
+      }
+      .toc-grid a {
+        color: var(--muted); text-decoration: none; font-size: 14px;
+      }
+      .toc-grid a:hover { color: var(--accent); text-decoration: underline; }
+      section { margin-bottom: 26px; scroll-margin-top: 24px; }
+      h2 { margin: 0 0 10px; font-size: 18px; color: var(--ink); }
+      p, li { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
+      ul { padding-left: 22px; margin: 8px 0 0; }
+      li { margin-bottom: 8px; }
+      .footer {
+        margin-top: 28px; padding-top: 16px; border-top: 2px solid var(--edge);
+        display: flex; flex-wrap: wrap; justify-content: space-between;
+        gap: 12px; font-size: 14px;
+      }
+      .footer a { color: var(--accent); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="30" height="30" />
+          <span>BotCraft</span>
+        </a>
+        <nav class="nav" aria-label="Legal navigation">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms" class="active">Terms of Service</a>
+          <a href="/">Home</a>
+        </nav>
+      </header>
+
+      <main class="card">
+        <p class="eyebrow">BotCraft Legal</p>
+        <h1>Terms of Service</h1>
+        <p class="meta">Effective date: December 30, 2026 · 20 sections</p>
+
+        <nav class="toc" aria-label="Table of contents">
+          <p class="toc-title">Contents</p>
+          <div class="toc-grid">
+            <a href="#acceptance">1. Acceptance of Terms &amp; Binding Agreement</a>
+            <a href="#definitions">2. Key Definitions</a>
+            <a href="#eligibility">3. Eligibility &amp; Authority</a>
+            <a href="#service-description">4. Description of the Service &amp; License Grant</a>
+            <a href="#accounts-security">5. Account Registration, Credentials &amp; Security</a>
+            <a href="#telegram-compliance">6. Telegram Bot Ownership &amp; Third-Party Platform Compliance</a>
+            <a href="#acceptable-use">7. Acceptable Use &amp; Prohibited Conduct</a>
+            <a href="#ai-generated-content">8. AI-Drafted FAQs &amp; Accuracy of Business Information</a>
+            <a href="#customer-data-ip">9. Customer Data Ownership &amp; Intellectual Property</a>
+            <a href="#leads-end-user-privacy">10. End-User Privacy &amp; Callback Lead Compliance</a>
+            <a href="#fees-plans">11. Plans, Usage Limits, Fees &amp; Taxes</a>
+            <a href="#third-party-services">12. Third-Party Services &amp; External Dependencies</a>
+            <a href="#modifications-availability">13. Service Availability, Maintenance &amp; Modifications</a>
+            <a href="#suspension-termination">14. Suspension &amp; Termination</a>
+            <a href="#disclaimers">15. Disclaimer of Warranties</a>
+            <a href="#limitation-liability">16. Limitation of Liability</a>
+            <a href="#indemnification">17. Indemnification</a>
+            <a href="#force-majeure">18. Force Majeure</a>
+            <a href="#governing-law-disputes">19. Governing Law &amp; Dispute Resolution</a>
+            <a href="#general-changes">20. Changes to Terms, Severability &amp; Entire Agreement</a>
+          </div>
+        </nav>
+
+      <section id="acceptance">
+        <h2>1. Acceptance of Terms &amp; Binding Agreement</h2>
+        <p>These Terms of Service (&quot;Terms&quot;) constitute a legally binding agreement between you (&quot;User&quot;, &quot;Customer&quot;, or &quot;you&quot;) and BotCraft (&quot;BotCraft&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) governing your access to and use of the BotCraft website, dashboard, onboarding wizard, API endpoints, and Telegram FAQ bot management tools (collectively, the &quot;Service&quot;).</p>
+        <p>By accessing the Service, clicking &quot;Sign up&quot;, clicking &quot;Continue with Google&quot;, creating a business profile, or connecting a Telegram bot, you confirm that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you are entering into these Terms on behalf of a company, shop, clinic, or other legal entity, you represent and warrant that you have full legal authority to bind that entity. If you do not agree to these Terms, you must not access or use the Service.</p>
+      </section>
+
+      <section id="definitions">
+        <h2>2. Key Definitions</h2>
+        <p>For clarity throughout these Terms, the following definitions apply:</p>
+        <ul>
+          <li>&quot;Account&quot; means a registered user profile authenticated via email/password or Google OAuth through Supabase Auth.</li>
+          <li>&quot;Business Profile&quot; means the business metadata, hours, contact details, location, services, pricing, and welcome copy configured by you in BotCraft.</li>
+          <li>&quot;Connected Bot&quot; means any Telegram bot created, verified, or linked by you through Telegram’s Managed Bots flow or webhook configuration.</li>
+          <li>&quot;Customer Data&quot; means all Business Profiles, FAQ entries, uploaded or generated text, query logs, and end-user callback leads submitted or managed under your Account.</li>
+          <li>&quot;End User&quot; means any third-party customer or visitor who interacts with your Connected Bot on Telegram or via the live FAQ simulator.</li>
+        </ul>
+      </section>
+
+      <section id="eligibility">
+        <h2>3. Eligibility &amp; Authority</h2>
+        <p>You must be at least 18 years old (or the age of majority in your jurisdiction) and capable of forming a binding contract to use BotCraft. You may not use the Service if you are prohibited from receiving software or cloud services under applicable export-control, sanctions, or local laws.</p>
+      </section>
+
+      <section id="service-description">
+        <h2>4. Description of the Service &amp; License Grant</h2>
+        <p>BotCraft is a Software-as-a-Service (SaaS) platform that enables businesses to create business profiles, draft FAQ knowledge bases (including optional AI-assisted drafting and Google Places autofill), connect Telegram bots via HTTPS webhooks, respond to customer queries using local cosine-similarity matching, track FAQ analytics, and optionally collect customer callback requests.</p>
+        <p>Subject to your ongoing compliance with these Terms, BotCraft grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable right to access and use the Service for your internal business operations. This is a right of access to a cloud-hosted service, not a sale of software source code or underlying intellectual property.</p>
+      </section>
+
+      <section id="accounts-security">
+        <h2>5. Account Registration, Credentials &amp; Security</h2>
+        <p>To access protected features such as the Onboarding Wizard, Dashboard, and bot webhook management, you must register an Account. You agree to:</p>
+        <ul>
+          <li>Provide truthful, current, and complete registration information and maintain its accuracy.</li>
+          <li>Keep your password, session tokens, Telegram verification deep-links, and alert pairing links strictly confidential. Verification links grant bot ownership linkage and must never be shared publicly.</li>
+          <li>Accept responsibility for all activities occurring under your Account, whether authorized by you or performed by your staff or representatives.</li>
+          <li>Notify us promptly if you suspect unauthorized access to your Account or Connected Bot.</li>
+        </ul>
+      </section>
+
+      <section id="telegram-compliance">
+        <h2>6. Telegram Bot Ownership &amp; Third-Party Platform Compliance</h2>
+        <p>BotCraft interacts with the Telegram Bot API and Telegram’s Managed Bots mechanism. When connecting a bot through BotCraft, you represent and warrant that:</p>
+        <ul>
+          <li>You are the rightful owner or authorized administrator of every Telegram bot username and Telegram account used to confirm bot creation or webhook registration.</li>
+          <li>Your Connected Bot’s name, description, commands, quick-reply buttons, and automated responses comply at all times with Telegram’s Terms of Service, Bot Developer Terms, and applicable privacy and anti-spam laws.</li>
+          <li>You understand that BotCraft registers webhooks on your chosen domain and encrypts bot credentials at rest, and that only one webhook endpoint may actively receive updates for a given Telegram bot at a time.</li>
+        </ul>
+      </section>
+
+      <section id="acceptable-use">
+        <h2>7. Acceptable Use &amp; Prohibited Conduct</h2>
+        <p>You agree not to misuse the Service or assist any third party in doing so. Prohibited activities include, without limitation:</p>
+        <ul>
+          <li>Using BotCraft or any Connected Bot to transmit unlawful, fraudulent, defamatory, harassing, hateful, obscene, or misleading content.</li>
+          <li>Sending unsolicited bulk messages, spam, phishing links, malware, or deceptive commercial solicitations through Telegram.</li>
+          <li>Collecting sensitive regulated personal data (such as payment card numbers, government ID numbers, or protected health diagnoses) through free-form FAQ or callback prompts without appropriate legal basis and safeguards.</li>
+          <li>Reverse engineering, decompiling, disassembling, scraping, or attempting to derive the source code, matching algorithms, or non-public APIs of the Service (except where expressly permitted by applicable open-source licenses or mandatory law).</li>
+          <li>Bypassing, probing, or attempting to defeat authentication checks, Row-Level Security policies, Telegram webhook secret headers, rate limits, or multi-tenant workspace isolation.</li>
+          <li>Using automated bots or excessive concurrent requests to overload BotCraft’s API routes, AI generation endpoints, or third-party provider quotas.</li>
+        </ul>
+      </section>
+
+      <section id="ai-generated-content">
+        <h2>8. AI-Drafted FAQs &amp; Accuracy of Business Information</h2>
+        <p>BotCraft may offer optional AI-assisted FAQ generation and Google Places business autofill to help you draft initial profiles and answers quickly. Because automated outputs can occasionally be incomplete, outdated, or inaccurate:</p>
+        <ul>
+          <li>You are solely responsible for reviewing, editing, and verifying all business hours, service pricing, phone numbers, addresses, policies, and FAQ answers before activating or sharing your Telegram bot with customers.</li>
+          <li>BotCraft makes no warranty that AI-generated FAQ drafts or autofilled business details are error-free, legally compliant, or suitable for regulated professions (such as medical, dental, legal, or financial advice).</li>
+          <li>Live Telegram customer replies use deterministic similarity matching against your approved FAQ entries; if no entry meets the match threshold, your bot falls back gracefully according to your configured settings.</li>
+        </ul>
+      </section>
+
+      <section id="customer-data-ip">
+        <h2>9. Customer Data Ownership &amp; Intellectual Property</h2>
+        <p>You retain all right, title, and interest in and to your Customer Data, including your business branding, service lists, custom FAQs, and end-user lead submissions. You grant BotCraft a limited, worldwide, royalty-free license to host, store, copy, process, transmit, and display your Customer Data solely as necessary to provide, maintain, and secure the Service.</p>
+        <p>BotCraft and its licensors retain all right, title, and interest in and to the Service, including the website design, user interface, software code, matching logic, trademarks, logos, and documentation. If you submit feedback, suggestions, or feature requests, we may use them without restriction or obligation to you.</p>
+      </section>
+
+      <section id="leads-end-user-privacy">
+        <h2>10. End-User Privacy &amp; Callback Lead Compliance</h2>
+        <p>If you enable the Leads / Callback feature on your Connected Bot, you act as the data controller for customer contact details submitted to your business. You agree to:</p>
+        <ul>
+          <li>Clearly inform your customers how you will use their phone numbers or callback requests and respond only for legitimate customer-service purposes.</li>
+          <li>Obtain any consents and maintain any privacy notices required under applicable telecommunications, marketing, and data-protection laws in your region.</li>
+          <li>Delete test or outdated leads promptly when no longer needed.</li>
+        </ul>
+      </section>
+
+      <section id="fees-plans">
+        <h2>11. Plans, Usage Limits, Fees &amp; Taxes</h2>
+        <p>Access to core features of BotCraft may currently be provided free of charge or under usage quotas designed to prevent abuse of third-party APIs (such as AI FAQ generation and Google Maps/Places lookups).</p>
+        <p>If BotCraft introduces paid subscription tiers, usage-based overages, or commercial plans in the future, applicable pricing, billing cycles, renewal terms, and tax obligations will be disclosed clearly prior to purchase. No recurring charges will be billed without your express authorization.</p>
+      </section>
+
+      <section id="third-party-services">
+        <h2>12. Third-Party Services &amp; External Dependencies</h2>
+        <p>The Service depends on third-party infrastructure and APIs—including Telegram, Supabase, Google (OAuth, Maps/Places, Gemini), and Cloudflare. BotCraft does not control these third-party platforms and is not responsible for their availability, rate limits, policy changes, API deprecations, or service interruptions. Your use of third-party services remains subject to their respective terms and privacy policies.</p>
+      </section>
+
+      <section id="modifications-availability">
+        <h2>13. Service Availability, Maintenance &amp; Modifications</h2>
+        <p>We strive to keep BotCraft fast and reliable, but we do not guarantee uninterrupted, error-free operation. We may perform scheduled or emergency maintenance, modify features, adjust rate limits, or deprecate legacy capabilities at any time, and we will make reasonable efforts to minimize disruption to active bots.</p>
+      </section>
+
+      <section id="suspension-termination">
+        <h2>14. Suspension &amp; Termination</h2>
+        <p>You may stop using BotCraft at any time, disconnect your Telegram bot webhooks from the Dashboard, or request deletion of your Account. We reserve the right to suspend or terminate your access immediately, with or without prior notice, if we reasonably believe that:</p>
+        <ul>
+          <li>You have materially breached these Terms or our Acceptable Use rules.</li>
+          <li>Your Account or Connected Bot poses a security risk, generates abusive traffic, or violates Telegram or Google policies.</li>
+          <li>Continued operation would expose BotCraft or other users to legal liability or regulatory non-compliance.</li>
+        </ul>
+      </section>
+
+      <section id="disclaimers">
+        <h2>15. Disclaimer of Warranties</h2>
+        <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SERVICE, INCLUDING ALL SOFTWARE, AI-GENERATED FAQ DRAFTS, PLACE AUTOFILL DATA, MATCHING OUTPUTS, AND WEBHOOK INTEGRATIONS, IS PROVIDED ON AN &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; BASIS WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE.</p>
+        <p>BOTCRAFT EXPRESSLY DISCLAIMS ALL IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, AND QUIET ENJOYMENT. NO ADVICE OR INFORMATION OBTAINED THROUGH THE SERVICE CREATES ANY WARRANTY NOT EXPRESSLY STATED IN THESE TERMS.</p>
+      </section>
+
+      <section id="limitation-liability">
+        <h2>16. Limitation of Liability</h2>
+        <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL BOTCRAFT OR ITS DEVELOPERS, AFFILIATES, OR SUPPLIERS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, BUSINESS OPPORTUNITIES, GOODWILL, OR DATA, ARISING OUT OF OR RELATED TO YOUR USE OF OR INABILITY TO USE THE SERVICE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+        <p>TO THE EXTENT LIABILITY CANNOT BE EXCLUDED UNDER APPLICABLE LAW, BOTCRAFT’S TOTAL AGGREGATE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THESE TERMS OR THE SERVICE SHALL NOT EXCEED THE GREATER OF (A) THE TOTAL AMOUNTS PAID BY YOU TO BOTCRAFT FOR THE SERVICE IN THE TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO LIABILITY, OR (B) ONE HUNDRED U.S. DOLLARS ($100).</p>
+      </section>
+
+      <section id="indemnification">
+        <h2>17. Indemnification</h2>
+        <p>You agree to defend, indemnify, and hold harmless BotCraft and its developers, contributors, and service providers from and against any claims, damages, losses, liabilities, fines, and reasonable legal expenses arising out of or related to: (a) your Customer Data or published FAQ responses; (b) your Connected Bot’s interactions with End Users; (c) your breach of these Terms; or (d) your violation of any applicable law or third-party rights (including Telegram or Google platform rules).</p>
+      </section>
+
+      <section id="force-majeure">
+        <h2>18. Force Majeure</h2>
+        <p>BotCraft shall not be liable for any failure or delay in performance resulting from causes beyond our reasonable control, including natural disasters, acts of government, war, civil unrest, labor disputes, internet backbone failures, DNS disruptions, power outages, or outages affecting Cloudflare, Supabase, Google, or Telegram.</p>
+      </section>
+
+      <section id="governing-law-disputes">
+        <h2>19. Governing Law &amp; Dispute Resolution</h2>
+        <p>Before initiating any formal legal proceeding, you agree to first contact us and attempt in good faith to resolve any dispute informally within thirty (30) days. These Terms and any disputes arising out of them shall be governed by and construed in accordance with applicable laws, without regard to conflict-of-law principles, except where mandatory local consumer protection laws require otherwise.</p>
+      </section>
+
+      <section id="general-changes">
+        <h2>20. Changes to Terms, Severability &amp; Entire Agreement</h2>
+        <p>We may revise these Terms from time to time. When we update them, we will revise the Effective Date at the top of this page. Your continued use of BotCraft after updated Terms become effective constitutes your acceptance of the revised Terms.</p>
+        <p>If any provision of these Terms is held invalid or unenforceable, that provision will be enforced to the maximum extent permissible and the remaining provisions will remain in full force and effect. Failure to enforce any right or provision does not constitute a waiver. These Terms, together with our Privacy Policy, constitute the entire agreement between you and BotCraft regarding the Service.</p>
+      </section>
+
+        <div class="footer">
+          <span>Also review our <a href="/privacy">Privacy Policy</a>.</span>
+          <a href="/">Return to BotCraft</a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

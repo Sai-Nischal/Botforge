@@ -8,16 +8,7 @@ interface PublicHeaderProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
 }
 
-export function PublicHeader({ currentRoute, session, onNavigate }: PublicHeaderProps) {
-  const handleAnchor = (sectionId: string) => {
-    if (currentRoute !== 'landing') {
-      onNavigate('landing', sectionId);
-    } else {
-      const el = document.getElementById(sectionId);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
+export function PublicHeader({ session, onNavigate }: PublicHeaderProps) {
   return (
     <header className="sticky top-0 z-40 px-3 sm:px-6 pt-2 sm:pt-3 pb-1.5 sm:pb-2 bg-surface/85 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto rounded-xl sm:rounded-2xl border-2 border-outline-variant bg-surface-container-lowest px-2.5 sm:px-6 py-1.5 sm:py-2.5 shadow-[3px_3px_0px_#0078BF] sm:shadow-[4px_4px_0px_#0078BF] flex items-center justify-between gap-2 sm:gap-4">
@@ -31,30 +22,6 @@ export function PublicHeader({ currentRoute, session, onNavigate }: PublicHeader
             BotCraft
           </span>
         </button>
-
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => handleAnchor('live-preview')}
-            className="px-3 py-1.5 rounded border-2 border-transparent text-body-md font-medium text-on-surface-variant transition-all duration-150 hover:border-outline-variant hover:bg-surface-variant hover:text-on-surface hover:shadow-[2px_2px_0px_#E63E85] whitespace-nowrap shrink-0"
-          >
-            Live preview
-          </button>
-          <button
-            type="button"
-            onClick={() => handleAnchor('features')}
-            className="px-3 py-1.5 rounded border-2 border-transparent text-body-md font-medium text-on-surface-variant transition-all duration-150 hover:border-outline-variant hover:bg-surface-variant hover:text-on-surface hover:shadow-[2px_2px_0px_#0078BF] whitespace-nowrap shrink-0"
-          >
-            Features
-          </button>
-          <button
-            type="button"
-            onClick={() => handleAnchor('architecture')}
-            className="px-3 py-1.5 rounded border-2 border-transparent text-body-md font-medium text-on-surface-variant transition-all duration-150 hover:border-outline-variant hover:bg-surface-variant hover:text-on-surface hover:shadow-[2px_2px_0px_#00A95C] whitespace-nowrap shrink-0"
-          >
-            Contact
-          </button>
-        </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <ThemePicker />

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Privacy Policy — BotCraft</title>
+    <meta name="description" content="BotCraft Privacy Policy detailing Google OAuth data usage, Supabase storage, AES-256-GCM encryption, and Telegram bot data handling." />
+    <script>
+      try {
+        if (localStorage.getItem("botcraft_theme") === "midnight") document.documentElement.dataset.theme = "midnight";
+      } catch {}
+    </script>
+    <style>
+      :root {
+        --bg: #FDFBF6;
+        --panel: #FFFFFF;
+        --panel-low: #F5F2EB;
+        --ink: #1C1C5E;
+        --muted: #4A4A7A;
+        --edge: #1C1C5E;
+        --accent: #C8266B;
+        --link: #0078BF;
+      }
+      :root[data-theme="midnight"] {
+        --bg: #0E111B;
+        --panel: #161A28;
+        --panel-low: #1B2031;
+        --ink: #EEF1FA;
+        --muted: #C2CBE3;
+        --edge: #465073;
+        --accent: #E0367E;
+        --link: #2298DE;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 28px 18px 56px; }
+      .topbar {
+        display: flex; flex-wrap: wrap; align-items: center;
+        justify-content: space-between; gap: 12px; margin-bottom: 24px;
+      }
+      .brand {
+        display: inline-flex; align-items: center; gap: 10px;
+        color: var(--ink); text-decoration: none; font-weight: 800;
+        font-size: 20px; letter-spacing: -0.03em;
+      }
+      .nav { display: flex; gap: 10px; font-size: 14px; }
+      .nav a {
+        color: var(--ink); text-decoration: none; padding: 6px 12px;
+        border: 2px solid var(--edge); border-radius: 8px;
+        background: var(--panel); font-weight: 600;
+      }
+      .nav a.active { background: var(--accent); color: #FFFFFF; }
+      .card {
+        background: var(--panel); border: 2px solid var(--edge);
+        border-radius: 18px; padding: 32px; box-shadow: 4px 4px 0 var(--link);
+      }
+      .eyebrow {
+        font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;
+        text-transform: uppercase; letter-spacing: 0.1em; color: var(--link); margin: 0 0 6px;
+      }
+      h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 34px); line-height: 1.15; }
+      .meta {
+        margin: 0 0 24px; padding-bottom: 16px; border-bottom: 2px solid var(--edge);
+        color: var(--muted); font-size: 14px;
+      }
+      .toc {
+        background: var(--panel-low); border: 2px solid var(--edge);
+        border-radius: 12px; padding: 18px 20px; margin-bottom: 28px;
+      }
+      .toc-title {
+        margin: 0 0 10px; font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink);
+      }
+      .toc-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 6px 20px;
+      }
+      .toc-grid a {
+        color: var(--muted); text-decoration: none; font-size: 14px;
+      }
+      .toc-grid a:hover { color: var(--accent); text-decoration: underline; }
+      section { margin-bottom: 26px; scroll-margin-top: 24px; }
+      h2 { margin: 0 0 10px; font-size: 18px; color: var(--ink); }
+      p, li { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
+      ul { padding-left: 22px; margin: 8px 0 0; }
+      li { margin-bottom: 8px; }
+      .footer {
+        margin-top: 28px; padding-top: 16px; border-top: 2px solid var(--edge);
+        display: flex; flex-wrap: wrap; justify-content: space-between;
+        gap: 12px; font-size: 14px;
+      }
+      .footer a { color: var(--accent); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="30" height="30" />
+          <span>BotCraft</span>
+        </a>
+        <nav class="nav" aria-label="Legal navigation">
+          <a href="/privacy" class="active">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/">Home</a>
+        </nav>
+      </header>
+
+      <main class="card">
+        <p class="eyebrow">BotCraft Legal</p>
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective date: December 30, 2026 · 11 sections</p>
+
+        <nav class="toc" aria-label="Table of contents">
+          <p class="toc-title">Contents</p>
+          <div class="toc-grid">
+            <a href="#introduction">1. Introduction &amp; Scope</a>
+            <a href="#google-oauth-data">2. Google User Data &amp; Limited Use Disclosure</a>
+            <a href="#information-we-collect">3. Categories of Information We Collect</a>
+            <a href="#how-we-use">4. How We Use Information</a>
+            <a href="#third-party-processors">5. Infrastructure &amp; Third-Party Service Providers</a>
+            <a href="#security-measures">6. Data Security &amp; Encryption</a>
+            <a href="#retention-deletion">7. Data Retention &amp; Deletion</a>
+            <a href="#your-rights">8. Your Privacy Rights &amp; Choices</a>
+            <a href="#cookies-storage">9. Cookies, Local Storage &amp; Session Storage</a>
+            <a href="#children-transfers">10. Children’s Privacy &amp; International Transfers</a>
+            <a href="#policy-changes">11. Changes to This Policy &amp; Contact</a>
+          </div>
+        </nav>
+
+      <section id="introduction">
+        <h2>1. Introduction &amp; Scope</h2>
+        <p>This Privacy Policy describes how BotCraft (&quot;BotCraft&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects, uses, stores, processes, and protects information when you access our website, create an account, configure business profiles, connect Telegram bots, or interact with services hosted on our domain (collectively, the &quot;Service&quot;).</p>
+        <p>By accessing or using BotCraft, or by signing in using Google OAuth or email and password authentication, you acknowledge that you have read and understood the practices described in this Privacy Policy. If you are using BotCraft on behalf of a business or organization, you confirm that you are authorized to provide business information and configure customer-facing Telegram bots on its behalf.</p>
+      </section>
+
+      <section id="google-oauth-data">
+        <h2>2. Google User Data &amp; Limited Use Disclosure</h2>
+        <p>When you choose &quot;Continue with Google,&quot; authentication is handled through Supabase Auth using Google OAuth 2.0. BotCraft requests only basic profile and identity scopes (such as your email address, full name, and Google account identifier) needed to create and authenticate your BotCraft account.</p>
+        <p>BotCraft’s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements:</p>
+        <ul>
+          <li>We use your Google account email, display name, and provider identifier solely to sign you in, display your session profile in the dashboard, and isolate your business workspaces and Telegram bots.</li>
+          <li>We do not sell, rent, lease, or trade Google user data to third parties, data brokers, or advertising networks.</li>
+          <li>We do not use Google user data to serve targeted advertisements or to train generalized third-party artificial intelligence or machine learning models.</li>
+          <li>Human access to Google user data does not occur unless strictly necessary for security investigation, legal compliance, or explicit user-requested technical support.</li>
+        </ul>
+      </section>
+
+      <section id="information-we-collect">
+        <h2>3. Categories of Information We Collect</h2>
+        <p>Depending on how you interact with BotCraft, we collect and process the following categories of data:</p>
+        <ul>
+          <li>Account &amp; Authentication Records: Email address, display name, authentication provider (&quot;google&quot; or &quot;password&quot;), Supabase user ID, and session tokens required to keep you signed in and enforce row-level access controls.</li>
+          <li>Business Profile Information: Business name, business category, operating hours, opening and closing times, phone number, physical street address, website URL, service catalog and pricing entries, additional business notes, and custom bot welcome messages you enter or import via Google Places autofill.</li>
+          <li>Knowledge Base &amp; FAQ Data: Draft and edited question-and-answer pairs, hit counts, and FAQ matching metadata associated with each business profile.</li>
+          <li>Telegram Bot Configuration &amp; Credentials: Telegram bot usernames (handles), verification tokens, webhook configuration status, Telegram owner/manager chat identifiers, and Telegram bot tokens (which are encrypted at rest using AES-256-GCM before storage).</li>
+          <li>Customer Query Logs &amp; Callback Leads: Incoming Telegram customer questions, matched FAQ identifiers, cosine-similarity confidence scores, timestamps, source channel (&quot;telegram&quot;, &quot;simulator&quot;, or &quot;button&quot;), and—only when optional callback lead capture is enabled and a Telegram user explicitly confirms—the customer’s name, phone number, preferred callback window, and inquiry note.</li>
+          <li>Browser Storage Preferences: Local browser storage keys (such as theme selection &quot;light&quot; or &quot;midnight&quot;, active workspace business selection, and temporary OAuth redirect destination state in sessionStorage) used strictly for interface continuity.</li>
+        </ul>
+      </section>
+
+      <section id="how-we-use">
+        <h2>4. How We Use Information</h2>
+        <p>We process the information described above strictly for legitimate operational and product purposes:</p>
+        <ul>
+          <li>To authenticate your identity, manage user sessions, and enforce multi-tenant isolation so only you can view or modify your businesses, bots, and leads.</li>
+          <li>To generate initial FAQ drafts using Gemini only when you explicitly submit a business profile for FAQ generation or URL/Places autofill.</li>
+          <li>To deliver automated FAQ responses on your connected Telegram bot using deterministic, in-memory cosine-similarity matching—without forwarding end-user Telegram chat messages to third-party generative AI APIs.</li>
+          <li>To register and verify Telegram webhooks, route callback notifications to your paired Telegram alert chat, and display query analytics and leads in your dashboard.</li>
+          <li>To monitor service health, prevent abuse, enforce rate limits and webhook signature verification, and diagnose technical errors.</li>
+        </ul>
+      </section>
+
+      <section id="third-party-processors">
+        <h2>5. Infrastructure &amp; Third-Party Service Providers</h2>
+        <p>BotCraft relies on specialized infrastructure providers to operate reliably. Each provider processes data only to the extent required to perform its technical role:</p>
+        <ul>
+          <li>Supabase: Provides user authentication (email/password and Google OAuth) and PostgreSQL database storage protected by Row-Level Security (RLS).</li>
+          <li>Cloudflare Pages &amp; Pages Functions: Hosts the web application and serverless API endpoints over HTTPS.</li>
+          <li>Google Cloud / Google APIs: Provides OAuth 2.0 sign-in, optional Google Maps / Places API (New) business address autofill when used in onboarding, and optional Gemini API FAQ drafting.</li>
+          <li>Telegram Bot API: Delivers messages between your customers and your connected Telegram bot via HTTPS webhooks verified with Telegram secret tokens.</li>
+        </ul>
+      </section>
+
+      <section id="security-measures">
+        <h2>6. Data Security &amp; Encryption</h2>
+        <p>We implement technical and organizational safeguards designed to protect your account and business data against unauthorized access, alteration, disclosure, or destruction:</p>
+        <ul>
+          <li>Encryption at Rest &amp; in Transit: All traffic between your browser, Cloudflare Pages, Supabase, and Telegram occurs over HTTPS/TLS. Sensitive Telegram bot tokens are encrypted server-side using AES-256-GCM authenticated encryption.</li>
+          <li>Server-Side Secret Isolation: Database service-role keys, Telegram manager bot tokens, and Gemini API keys remain strictly in server-side runtime bindings and are never exposed to client browsers.</li>
+          <li>Workspace Access Controls: Database queries and API routes verify authenticated Supabase user tokens (JWTs) and scope business, bot, FAQ, query-log, and lead records to the owning user ID.</li>
+          <li>Webhook Verification: Incoming Telegram webhook requests are validated using secret header checks before processing updates.</li>
+        </ul>
+      </section>
+
+      <section id="retention-deletion">
+        <h2>7. Data Retention &amp; Deletion</h2>
+        <p>We retain your account information, business profiles, FAQs, and lead records for as long as your account remains active or as needed to operate your connected Telegram bots. Temporary onboarding and verification states (such as short-lived Telegram verification links) expire automatically after their configured validity window.</p>
+        <p>You may update or delete individual FAQs, customer leads, or business details directly within the BotCraft Dashboard at any time. To request complete deletion of your account and associated records, reach out through the contact channels linked in the footer or the support email listed on the Google OAuth consent screen. Upon verified request, we will delete your account records from active systems within a reasonable timeframe, subject to any legally required retention.</p>
+      </section>
+
+      <section id="your-rights">
+        <h2>8. Your Privacy Rights &amp; Choices</h2>
+        <p>Depending on your jurisdiction (including under the GDPR, UK GDPR, CCPA/CPRA, or India’s DPDP Act), you may have rights to access, correct, export, restrict, or delete personal information we hold about you, as well as to withdraw consent where processing is based on consent.</p>
+        <p>If you signed in with Google, you may also revoke BotCraft’s access to your Google account at any time via your Google Account Permissions settings. Revoking access prevents future Google sign-ins until you re-authorize.</p>
+      </section>
+
+      <section id="cookies-storage">
+        <h2>9. Cookies, Local Storage &amp; Session Storage</h2>
+        <p>BotCraft does not run third-party advertising trackers or cross-site behavioral profiling cookies. We use standard browser storage mechanisms strictly for essential functionality:</p>
+        <ul>
+          <li>Supabase Auth Session Storage: Stores your authentication session token locally so you remain signed in across page reloads and API requests.</li>
+          <li>UI Preferences: Stores your selected light/dark theme (&quot;botcraft_theme&quot;) and active dashboard business ID (&quot;botcraft_active_biz_v1&quot;).</li>
+          <li>OAuth Redirect State: Temporarily stores your intended post-login destination (&quot;botcraft_oauth_dest&quot;) in sessionStorage during Google OAuth sign-in and clears it immediately afterward.</li>
+        </ul>
+      </section>
+
+      <section id="children-transfers">
+        <h2>10. Children’s Privacy &amp; International Transfers</h2>
+        <p>BotCraft is a business software platform intended for individuals 18 years of age or older (or the age of legal majority in your jurisdiction). We do not knowingly collect personal information from children under 13 (or under 16 where required by local law).</p>
+        <p>Because BotCraft uses globally distributed cloud infrastructure (such as Cloudflare, Supabase, and Google Cloud), your data may be processed in jurisdictions outside your country of residence with appropriate contractual and technical safeguards.</p>
+      </section>
+
+      <section id="policy-changes">
+        <h2>11. Changes to This Policy &amp; Contact</h2>
+        <p>We may update this Privacy Policy periodically to reflect improvements to BotCraft, changes in third-party integrations, or updated legal requirements. When we make material changes, we will update the Effective Date at the top of this page.</p>
+        <p>If you have questions about this Privacy Policy, your data, or deletion requests, please contact us using the support email shown on the Google OAuth consent screen or via the developer contact links in the BotCraft footer.</p>
+      </section>
+
+        <div class="footer">
+          <span>Also review our <a href="/terms">Terms of Service</a>.</span>
+          <a href="/">Return to BotCraft</a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

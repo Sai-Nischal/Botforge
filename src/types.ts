@@ -1,4 +1,4 @@
-export type AppRoute = 'landing' | 'signin' | 'onboarding' | 'dashboard';
+export type AppRoute = 'landing' | 'signin' | 'onboarding' | 'dashboard' | 'privacy' | 'terms';
 
 export type WizardStep = 1 | 2 | 3 | 4;
 

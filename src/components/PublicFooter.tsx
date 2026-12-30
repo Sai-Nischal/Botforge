@@ -27,14 +27,6 @@ const INFO_MODALS: Record<string, InfoModalContent> = {
     title: 'System Status',
     body: 'All FAQ matching runs locally in memory via cosine similarity with sub-5ms response times. Gemini FAQ generation endpoints and webhook health checks are operational.',
   },
-  privacy: {
-    title: 'Privacy Policy',
-    body: 'Your business profiles, FAQs, and bot settings are stored in your local workspace in this preview. When generating FAQs, only your submitted business profile text is sent to the server endpoint.',
-  },
-  terms: {
-    title: 'Terms of Service',
-    body: 'Review generated FAQs for accuracy before sharing your Telegram bot URL with customers. You remain responsible for published pricing, hours, and booking policies.',
-  },
   security: {
     title: 'Security & AES-256-GCM',
     body: 'BotCraft is designed to encrypt Telegram bot tokens at rest with AES-256-GCM and keep multi-tenant workspaces strictly isolated. API credentials remain server-side only.',
@@ -169,14 +161,30 @@ export function PublicFooter({ onNavigate }: PublicFooterProps) {
                   <h3 className="text-label-md text-on-surface uppercase tracking-wider">Legal</h3>
                   <ul className="flex flex-col gap-2 text-body-sm text-on-surface-variant">
                     <li>
-                      <button type="button" onClick={() => setModalKey('privacy')} className="hover:text-primary transition-colors">
+                      <a
+                        href="/privacy"
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                          e.preventDefault();
+                          onNavigate('privacy');
+                        }}
+                        className="hover:text-primary transition-colors"
+                      >
                         Privacy Policy
-                      </button>
+                      </a>
                     </li>
                     <li>
-                      <button type="button" onClick={() => setModalKey('terms')} className="hover:text-primary transition-colors">
+                      <a
+                        href="/terms"
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                          e.preventDefault();
+                          onNavigate('terms');
+                        }}
+                        className="hover:text-primary transition-colors"
+                      >
                         Terms of Service
-                      </button>
+                      </a>
                     </li>
                     <li>
                       <button type="button" onClick={() => setModalKey('security')} className="hover:text-primary transition-colors">

@@ -6,6 +6,7 @@ import { LandingPage } from './pages/LandingPage';
 const SignInPage = lazy(() => import('./pages/SignInPage').then(m => ({ default: m.SignInPage })));
 const OnboardingWizardPage = lazy(() => import('./pages/OnboardingWizardPage').then(m => ({ default: m.OnboardingWizardPage })));
 const DashboardPage = lazy(() => import('./pages/DashboardPage').then(m => ({ default: m.DashboardPage })));
+const LegalPage = lazy(() => import('./pages/LegalPage').then(m => ({ default: m.LegalPage })));
 
 const STORAGE_BIZ_KEY = 'botcraft_businesses_v1';
 const STORAGE_SESSION_KEY = 'botcraft_session_v1';
@@ -20,10 +21,15 @@ function isLegacyDemoBusiness(b: BusinessProfile): boolean {
 }
 
 function parseHashRoute(): AppRoute {
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path === '/privacy') return 'privacy';
+  if (path === '/terms') return 'terms';
   const hash = window.location.hash.replace(/^#/, '').split('?')[0];
   if (hash === 'signin') return 'signin';
   if (hash === 'onboarding') return 'onboarding';
   if (hash === 'dashboard') return 'dashboard';
+  if (hash === 'privacy') return 'privacy';
+  if (hash === 'terms') return 'terms';
   return 'landing';
 }
 
@@ -72,17 +78,38 @@ export default function App() {
   const [account, setAccount] = useState<{ id: string; session: UserSession } | null | undefined>(undefined);
   useEffect(() => {
     if (!supabase) return;
-    const { data } = supabase.auth.onAuthStateChange((_event, auth) => {
+    const { data } = supabase.auth.onAuthStateChange((event, auth) => {
       const user = auth?.user;
       if (!user?.email) {
+        try {
+          sessionStorage.removeItem('botcraft_oauth_dest');
+        } catch {
+          // ignore
+        }
         setAccount(null);
         return;
       }
       const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email.split('@')[0];
-      setAccount({ id: user.id, session: {
-        name, email: user.email, initials: makeInitials(name),
-        provider: user.app_metadata?.provider === 'google' ? 'google' : 'password',
-      } });
+      setAccount({
+        id: user.id,
+        session: {
+          name,
+          email: user.email,
+          initials: makeInitials(name),
+          provider: user.app_metadata?.provider === 'google' ? 'google' : 'password',
+        },
+      });
+      if (event === 'SIGNED_IN') {
+        try {
+          const dest = sessionStorage.getItem('botcraft_oauth_dest');
+          sessionStorage.removeItem('botcraft_oauth_dest');
+          if (dest === 'dashboard' || dest === 'onboarding') {
+            window.location.hash = dest;
+          }
+        } catch {
+          // ignore
+        }
+      }
     });
     return () => data.subscription.unsubscribe();
   }, [supabase]);
@@ -139,7 +166,11 @@ function Workspace({ initialSession }: { initialSession: UserSession | null }) {
       setRoute(next);
     };
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onHashChange);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('popstate', onHashChange);
+    };
   }, [session]);
 
   // Persist locally as instant UI cache (only real user businesses, zero demo rows)
@@ -285,7 +316,11 @@ function Workspace({ initialSession }: { initialSession: UserSession | null }) {
     if (nextRoute === 'onboarding' && !session) {
       setRedirectAfterSignIn('onboarding');
       setRoute('signin');
-      window.location.hash = 'signin';
+      if (window.location.pathname !== '/') {
+        window.history.pushState(null, '', '/#signin');
+      } else {
+        window.location.hash = 'signin';
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -293,15 +328,28 @@ function Workspace({ initialSession }: { initialSession: UserSession | null }) {
       setRedirectAfterSignIn(null);
     }
     setRoute(nextRoute);
+    if (nextRoute === 'privacy' || nextRoute === 'terms') {
+      window.history.pushState(null, '', `/${nextRoute}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (nextRoute === 'landing') {
-      window.location.hash = '';
+      if (window.location.pathname !== '/') {
+        window.history.pushState(null, '', '/');
+      } else {
+        window.location.hash = '';
+      }
       if (sectionId) {
         setPendingSection(sectionId);
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } else {
-      window.location.hash = nextRoute;
+      if (window.location.pathname !== '/') {
+        window.history.pushState(null, '', `/#${nextRoute}`);
+      } else {
+        window.location.hash = nextRoute;
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -404,6 +452,13 @@ function Workspace({ initialSession }: { initialSession: UserSession | null }) {
           onRefreshBots={refreshBotsFromServer}
           onNavigate={navigate}
           onSignOut={handleSignOut}
+        />
+      )}
+      {(route === 'privacy' || route === 'terms') && (
+        <LegalPage
+          doc={route}
+          session={session}
+          onNavigate={navigate}
         />
       )}
     </Suspense>

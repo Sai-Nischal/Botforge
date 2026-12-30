@@ -170,16 +170,8 @@
 button:enabled, a[href], select, [role="button"], [role="tab"] { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 input, textarea { caret-color: currentColor; }
-.theme-panel { width: 218px; right: -100px; }
-@media (max-width: 639px) {
-  .theme-panel { right: -92px; width: 204px; }
-}
 @media (max-width: 399px) {
   .public-brand, .public-create-icon { display: none; }
-  .theme-panel { right: -95px; }
-}
-@media (min-width: 640px) {
-  .theme-panel { right: 0; }
 }
 @keyframes riso-ripple {
   0% {
@@ -294,9 +286,26 @@ select:not(.no-riso-hover):focus {
   .riso-social,
   input,
   textarea,
-  select {
+  select,
+  html.theme-transition,
+  html.theme-transition * {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition:
+      background-color 280ms ease,
+      color 280ms ease,
+      border-color 280ms ease,
+      box-shadow 280ms ease,
+      fill 280ms ease,
+      stroke 280ms ease !important;
   }
 }
 
@@ -313,14 +322,6 @@ select:not(.no-riso-hover):focus {
 :root[data-theme="midnight"] {
   --base: #0E111B; --panel: #161A28; --ink: #EEF1FA; --muted: #C2CBE3;
   --accent: #E0367E; --link: #2298DE; --edge: #465073;
-}
-:root[data-theme="pine"] {
-  --base: #0B201E; --panel: #14312F; --ink: #EFFCF6; --muted: #C2DFD6;
-  --accent: #66E5BB; --link: #FFD28B; --edge: #62998C;
-}
-:root[data-theme="plum"] {
-  --base: #21152B; --panel: #34223F; --ink: #FFF5FA; --muted: #E8CFEA;
-  --accent: #CBA6FF; --link: #FFAA8C; --edge: #A47EAA;
 }
 :root[data-theme]:not([data-theme="light"]) {
   color-scheme: dark;
