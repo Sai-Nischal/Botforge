@@ -1,0 +1,5 @@
+[vars]
+VITE_SUPABASE_URL = "https://jliltyanuakeobnzfwdj.supabase.co"
+VITE_SUPABASE_ANON_KEY = "sb_publishable_pRgdNRuef57NI2JKNoCyBg_vAN8EUQD"
+VITE_GOOGLE_MAPS_API_KEY = "AIzaSyA6LhoxWCtr1dCTWTx_IIiJfyUeHkvPZXU"
+VITE_TELEGRAM_MANAGER_BOT_USERNAME = "botmanager01_bot"
