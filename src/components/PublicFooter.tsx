@@ -17,7 +17,7 @@ const INFO_MODALS: Record<string, InfoModalContent> = {
   },
   contact: {
     title: 'Contact BotCraft',
-    body: 'Have a question about launching your Telegram FAQ bot or self-hosting BotCraft? Reach out on LinkedIn, Instagram, or GitHub using the social links in the footer.',
+    body: 'Have a question about launching your Telegram FAQ bot, privacy, or your BotCraft account? Email sainischal04@gmail.com or reach out via the social links in the footer.',
   },
   guide: {
     title: 'Telegram Setup Guide',
@@ -212,7 +212,7 @@ export function PublicFooter({ onNavigate }: PublicFooterProps) {
 
           {/* Slim Bottom Bar */}
           <div className="px-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-body-sm text-on-surface-variant">
-            <p>© 2026 BotCraft. All rights reserved.</p>
+            <p>© 2026 BotCraft · Text-only business FAQ bots · Contact: sainischal04@gmail.com</p>
             <p className="font-mono text-label-sm uppercase tracking-wider">
               AES-256-GCM Encrypted · Zero-Cost Matching
             </p>

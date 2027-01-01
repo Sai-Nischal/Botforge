@@ -113,19 +113,31 @@ export default function App() {
     });
     return () => data.subscription.unsubscribe();
   }, [supabase]);
-  if (supabase && account === undefined) return null;
-  return <Workspace key={account?.id ?? 'local'} initialSession={supabase ? account?.session ?? null : loadSession()} />;
+  const authPending = Boolean(supabase && account === undefined);
+  return (
+    <Workspace
+      key={account?.id ?? (authPending ? 'pending' : 'local')}
+      initialSession={supabase ? account?.session ?? null : loadSession()}
+      authPending={authPending}
+    />
+  );
 }
 
-function Workspace({ initialSession }: { initialSession: UserSession | null }) {
+function Workspace({
+  initialSession,
+  authPending,
+}: {
+  initialSession: UserSession | null;
+  authPending: boolean;
+}) {
   const [session, setSession] = useState(initialSession);
   const [redirectAfterSignIn, setRedirectAfterSignIn] = useState<AppRoute | null>(() => {
     const initial = parseHashRoute();
-    return initial === 'onboarding' && !initialSession ? 'onboarding' : null;
+    return initial === 'onboarding' && !initialSession && !authPending ? 'onboarding' : null;
   });
   const [route, setRoute] = useState<AppRoute>(() => {
     const initial = parseHashRoute();
-    if (initial === 'onboarding' && !initialSession) return 'signin';
+    if (initial === 'onboarding' && !initialSession && !authPending) return 'signin';
     return initial;
   });
   const [pendingSection, setPendingSection] = useState<string | null>(null);
@@ -149,15 +161,16 @@ function Workspace({ initialSession }: { initialSession: UserSession | null }) {
   }, []);
 
   useEffect(() => {
+    if (authPending) return;
     if (window.location.hash === '#onboarding' && !session) {
       window.location.hash = 'signin';
     }
-  }, [session]);
+  }, [authPending, session]);
 
   useEffect(() => {
     const onHashChange = () => {
       const next = parseHashRoute();
-      if (next === 'onboarding' && !session) {
+      if (next === 'onboarding' && !session && !authPending) {
         setRedirectAfterSignIn('onboarding');
         setRoute('signin');
         window.location.hash = 'signin';
@@ -171,7 +184,7 @@ function Workspace({ initialSession }: { initialSession: UserSession | null }) {
       window.removeEventListener('hashchange', onHashChange);
       window.removeEventListener('popstate', onHashChange);
     };
-  }, [session]);
+  }, [authPending, session]);
 
   // Persist locally as instant UI cache (only real user businesses, zero demo rows)
   useEffect(() => {
@@ -435,24 +448,36 @@ function Workspace({ initialSession }: { initialSession: UserSession | null }) {
         />
       )}
       {route === 'onboarding' && (
-        <OnboardingWizardPage
-          session={session}
-          onNavigate={navigate}
-          onSaveBusiness={handleSaveNewBusiness}
-        />
+        authPending ? (
+          <p role="status" className="p-8 text-center text-body-md text-on-surface-variant">
+            Checking sign-in…
+          </p>
+        ) : (
+          <OnboardingWizardPage
+            session={session}
+            onNavigate={navigate}
+            onSaveBusiness={handleSaveNewBusiness}
+          />
+        )
       )}
       {route === 'dashboard' && (
-        <DashboardPage
-          businesses={businesses}
-          activeBusinessId={activeBusinessId}
-          session={session}
-          storageMode={storageMode}
-          onSelectBusiness={setActiveBusinessId}
-          onUpdateBusiness={handleUpdateBusiness}
-          onRefreshBots={refreshBotsFromServer}
-          onNavigate={navigate}
-          onSignOut={handleSignOut}
-        />
+        authPending ? (
+          <p role="status" className="p-8 text-center text-body-md text-on-surface-variant">
+            Loading dashboard…
+          </p>
+        ) : (
+          <DashboardPage
+            businesses={businesses}
+            activeBusinessId={activeBusinessId}
+            session={session}
+            storageMode={storageMode}
+            onSelectBusiness={setActiveBusinessId}
+            onUpdateBusiness={handleUpdateBusiness}
+            onRefreshBots={refreshBotsFromServer}
+            onNavigate={navigate}
+            onSignOut={handleSignOut}
+          />
+        )
       )}
       {(route === 'privacy' || route === 'terms') && (
         <LegalPage

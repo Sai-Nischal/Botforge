@@ -12,22 +12,23 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     id: 'introduction',
     heading: '1. Introduction & Scope',
     paragraphs: [
-      'This Privacy Policy describes how BotCraft ("BotCraft", "we", "us", or "our") collects, uses, stores, processes, and protects information when you access our website, create an account, configure business profiles, connect Telegram bots, or interact with services hosted on our domain (collectively, the "Service").',
-      'By accessing or using BotCraft, or by signing in using Google OAuth or email and password authentication, you acknowledge that you have read and understood the practices described in this Privacy Policy. If you are using BotCraft on behalf of a business or organization, you confirm that you are authorized to provide business information and configure customer-facing Telegram bots on its behalf.',
+      'This Privacy Policy describes how BotCraft ("BotCraft", "we", "us", or "our"), available at https://botcraft.page, collects, uses, stores, processes, and protects information when you access our website, sign in with Google or email/password, configure business profiles, connect Telegram bots, or interact with services hosted on our domain (collectively, the "Service").',
+      'By accessing or using BotCraft, or by signing in using Google OAuth or email and password authentication, you acknowledge that you have read and understood the practices described in this Privacy Policy. If you are using BotCraft on behalf of a business or organization, you confirm that you are authorized to provide business information and configure customer-facing Telegram bots on its behalf. For any privacy or support inquiries, you may contact the application developer at sainischal04@gmail.com.',
     ],
   },
   {
     id: 'google-oauth-data',
-    heading: '2. Google User Data & Limited Use Disclosure',
+    heading: '2. Google User Data, Scopes & Limited Use Disclosure',
     paragraphs: [
-      'When you choose "Continue with Google," authentication is handled through Supabase Auth using Google OAuth 2.0. BotCraft requests only basic profile and identity scopes (such as your email address, full name, and Google account identifier) needed to create and authenticate your BotCraft account.',
-      'BotCraft’s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements:',
+      'When you choose "Continue with Google," authentication is handled through Supabase Auth using Google OAuth 2.0. BotCraft requests only standard identity scopes (openid, email, and profile) to obtain your email address, display name, and unique user identifier. BotCraft does not request access to your Gmail messages, Google Drive files, Google Calendar, Contacts, or any restricted Google Workspace data.',
+      'BotCraft’s use and transfer of information received from Google APIs adheres strictly to the Google API Services User Data Policy, including the Limited Use requirements, and the Google APIs Terms of Service:',
     ],
     bullets: [
-      'We use your Google account email, display name, and provider identifier solely to sign you in, display your session profile in the dashboard, and isolate your business workspaces and Telegram bots.',
-      'We do not sell, rent, lease, or trade Google user data to third parties, data brokers, or advertising networks.',
-      'We do not use Google user data to serve targeted advertisements or to train generalized third-party artificial intelligence or machine learning models.',
-      'Human access to Google user data does not occur unless strictly necessary for security investigation, legal compliance, or explicit user-requested technical support.',
+      'Authentication & Workspace Isolation: We use your Google email address, display name, and provider ID solely to create and authenticate your BotCraft account, display your session identity in the dashboard, and enforce multi-tenant isolation for your business profiles and Telegram bots.',
+      'Google Places & Gemini APIs (User-Initiated Only): When you explicitly search for a business in the onboarding map or click to generate draft FAQs, BotCraft calls Google Places API (New) for public business metadata (name, address, phone, hours, website) and Google Gemini API to generate text-only business FAQ drafts. BotCraft does not perform image or video generation and strictly prohibits any use of Google APIs for AI-generated Non-Consensual Intimate Imagery (NCII) or harmful content.',
+      'No Sale or Advertising Use: We never sell, rent, lease, or trade Google user data to third parties, data brokers, or advertising networks.',
+      'No Model Training: We do not use Google user data or OAuth profile data to train generalized artificial intelligence or machine learning models.',
+      'Restricted Human Access: Human access to Google user data does not occur unless strictly necessary for security investigation, legal compliance, or explicit user-requested technical support.',
     ],
   },
   {
@@ -90,7 +91,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     heading: '7. Data Retention & Deletion',
     paragraphs: [
       'We retain your account information, business profiles, FAQs, and lead records for as long as your account remains active or as needed to operate your connected Telegram bots. Temporary onboarding and verification states (such as short-lived Telegram verification links) expire automatically after their configured validity window.',
-      'You may update or delete individual FAQs, customer leads, or business details directly within the BotCraft Dashboard at any time. To request complete deletion of your account and associated records, reach out through the contact channels linked in the footer or the support email listed on the Google OAuth consent screen. Upon verified request, we will delete your account records from active systems within a reasonable timeframe, subject to any legally required retention.',
+      'You may update or delete individual FAQs, customer leads, or business details directly within the BotCraft Dashboard at any time. To request complete deletion of your account and all associated Google sign-in and workspace records, email sainischal04@gmail.com from your registered email address. Upon verified request, we will permanently delete your account records from active systems within 30 days, subject to any legally required retention.',
     ],
   },
   {
@@ -126,7 +127,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     heading: '11. Changes to This Policy & Contact',
     paragraphs: [
       'We may update this Privacy Policy periodically to reflect improvements to BotCraft, changes in third-party integrations, or updated legal requirements. When we make material changes, we will update the Effective Date at the top of this page.',
-      'If you have questions about this Privacy Policy, your data, or deletion requests, please contact us using the support email shown on the Google OAuth consent screen or via the developer contact links in the BotCraft footer.',
+      'If you have questions about this Privacy Policy, your Google user data, or deletion requests, please contact the developer at sainischal04@gmail.com or via the contact links in the BotCraft footer.',
     ],
   },
 ];
@@ -196,9 +197,10 @@ export const TERMS_SECTIONS: LegalSection[] = [
     id: 'acceptable-use',
     heading: '7. Acceptable Use & Prohibited Conduct',
     paragraphs: [
-      'You agree not to misuse the Service or assist any third party in doing so. Prohibited activities include, without limitation:',
+      'You agree not to misuse the Service or assist any third party in doing so. BotCraft is strictly a text-based customer FAQ and callback automation platform for legitimate businesses and complies with the Google APIs Terms of Service. Prohibited activities include, without limitation:',
     ],
     bullets: [
+      'Using BotCraft, Connected Bots, or any integrated Google APIs to generate, distribute, or facilitate AI-generated Non-Consensual Intimate Imagery (NCII), sexually explicit material, or abusive media.',
       'Using BotCraft or any Connected Bot to transmit unlawful, fraudulent, defamatory, harassing, hateful, obscene, or misleading content.',
       'Sending unsolicited bulk messages, spam, phishing links, malware, or deceptive commercial solicitations through Telegram.',
       'Collecting sensitive regulated personal data (such as payment card numbers, government ID numbers, or protected health diagnoses) through free-form FAQ or callback prompts without appropriate legal basis and safeguards.',

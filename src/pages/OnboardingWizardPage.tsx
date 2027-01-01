@@ -67,6 +67,8 @@ export function OnboardingWizardPage({
   const [botHandle, setBotHandle] = useState('');
   const [handshakeStage, setHandshakeStage] = useState<1 | 2 | 3>(1);
   const [manager, setManager] = useState('');
+  const [telegramSetupError, setTelegramSetupError] = useState<string | null>(null);
+  const [retryingSetup, setRetryingSetup] = useState(false);
   const [claimUrl, setClaimUrl] = useState('');
   const [verifyingBot, setVerifyingBot] = useState(false);
   const [telegramStatus, setTelegramStatus] = useState<{
@@ -299,19 +301,37 @@ export function OnboardingWizardPage({
     }
   }, [buildSyncPayload, handleValidation.valid]);
 
+  const runTelegramSetup = useCallback(async () => {
+    setRetryingSetup(true);
+    setTelegramSetupError(null);
+    try {
+      const response = await apiFetch('/api/telegram/setup', { method: 'POST' });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const msg =
+          typeof result?.error === 'string' && result.error
+            ? result.error
+            : 'Could not configure Telegram manager.';
+        setTelegramSetupError(msg);
+        return;
+      }
+      if (typeof result?.managerUsername === 'string' && result.managerUsername) {
+        setManager(result.managerUsername);
+        setTelegramSetupError(null);
+      } else {
+        setTelegramSetupError('Telegram manager username was not returned by the server.');
+      }
+    } catch {
+      setTelegramSetupError('Could not reach Telegram setup endpoint.');
+    } finally {
+      setRetryingSetup(false);
+    }
+  }, []);
+
   useEffect(() => {
     if (step !== 3 || manager) return;
-    let current = true;
-    apiFetch('/api/telegram/setup', { method: 'POST' })
-      .then(async response => {
-        const result = await response.json();
-        if (!current) return;
-        if (!response.ok) setStepError(result.error || 'Could not configure Telegram.');
-        else setManager(result.managerUsername);
-      })
-      .catch(() => { if (current) setStepError('Could not reach Telegram setup.'); });
-    return () => { current = false; };
-  }, [step, manager]);
+    void runTelegramSetup();
+  }, [step, manager, runTelegramSetup]);
 
   useEffect(() => {
     setClaimUrl('');
@@ -962,25 +982,46 @@ export function OnboardingWizardPage({
                       <span className="font-medium text-on-surface">{name}</span>) already filled in.
                     </p>
                     <code className="rounded bg-surface-container-low border border-outline-variant px-3 py-1.5 font-mono text-[12px] text-primary break-all">
-                      {manager ? deepLink : 'Waiting for Telegram manager setup…'}
+                      {managerBotUsername ? deepLink : 'Waiting for Telegram manager setup…'}
                     </code>
+                    {!managerBotUsername && telegramSetupError && (
+                      <div className="rounded-lg border border-error bg-error-container px-3 py-2 text-body-sm text-on-error-container flex flex-wrap items-center justify-between gap-2">
+                        <span>{telegramSetupError}</span>
+                        <button
+                          type="button"
+                          disabled={retryingSetup}
+                          onClick={() => void runTelegramSetup()}
+                          className="rounded border border-outline-variant bg-surface-container-lowest px-2.5 py-1 text-label-sm text-on-surface hover:bg-secondary-container disabled:opacity-60"
+                        >
+                          {retryingSetup ? 'Retrying…' : 'Retry setup'}
+                        </button>
+                      </div>
+                    )}
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       <a
-                        href={manager && handleValidation.valid ? deepLink : undefined}
-                        aria-disabled={!manager || !handleValidation.valid}
+                        href={managerBotUsername && handleValidation.valid ? deepLink : undefined}
+                        aria-disabled={!managerBotUsername || !handleValidation.valid}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(event) => {
-                          if (!manager || !handleValidation.valid) {
+                          if (!handleValidation.valid) {
                             event.preventDefault();
                             setStepError(handleValidation.reason || 'Choose a valid username.');
+                          } else if (!managerBotUsername) {
+                            event.preventDefault();
+                            setStepError(
+                              telegramSetupError ||
+                                'Telegram manager bot is not configured yet. Configure TELEGRAM_MANAGER_BOT_TOKEN and APP_URL or set VITE_TELEGRAM_MANAGER_BOT_USERNAME.'
+                            );
                           } else {
                             setStepError(null);
                             setHandshakeStage((prev) => (prev === 3 ? 3 : 2));
                             void syncDraftToServer();
                           }
                         }}
-                        className="riso-btn inline-flex items-center gap-2 rounded border-2 border-outline-variant bg-secondary px-4 py-2 text-on-secondary font-body text-label-md shadow-[2px_2px_0px_#1C1C5E]"
+                        className={`riso-btn inline-flex items-center gap-2 rounded border-2 border-outline-variant bg-secondary px-4 py-2 text-on-secondary font-body text-label-md shadow-[2px_2px_0px_#1C1C5E] ${
+                          !managerBotUsername || !handleValidation.valid ? 'opacity-60 cursor-not-allowed' : ''
+                        }`}
                       >
                         <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                           open_in_new
